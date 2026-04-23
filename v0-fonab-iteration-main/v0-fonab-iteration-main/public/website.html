@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FONAB Services Ltd | Revenue Infrastructure</title>
+<meta name="description" content="FONAB installs autonomous revenue infrastructure for Nigerian businesses. Capture enquiries and convert leads 24/7.">
+<meta name="keywords" content="Revenue infrastructure Nigeria, business automation, AI lead capture, FONAB Services">
+<meta name="author" content="FONAB Services Ltd">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+/* ============================================================
+   RESET & CORE VARIABLES
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --g1:#4B9B44; --g2:#2B7A0B; --cr:#F7F1E1;
+  --bg:#0D1009; --bg2:#111409; --sur:#161A0E; --sur2:#1C2113;
+  --bd:#283020; --bd2:#344028;
+  --tx:#F7F1E1; --tx2:#C4C0B0; --mu:#5A6050; --mu2:#8A9078;
+}
+body{background:var(--bg);color:var(--tx2);font-family:'Syne',sans-serif;font-weight:400;line-height:1.5;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.028'/%3E%3C/svg%3E");pointer-events:none;z-index:100;opacity:.4}
+
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--g1)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ============================================================
+   CURSOR
+   ============================================================ */
+body.has-mouse,body.has-mouse a,body.has-mouse button,body.has-mouse [role="button"]{cursor:none!important}
+input,textarea,select{cursor:auto!important}
+#cur,#curR{display:none;position:fixed;pointer-events:none;transform:translate(-50%,-50%)}
+#cur{z-index:99999;width:8px;height:8px;background:var(--g1);border-radius:50%;transition:width .2s,height .2s,opacity .2s;mix-blend-mode:screen}
+#cur.big{width:40px;height:40px;opacity:.3}
+#curR{z-index:99998;width:30px;height:30px;border:1px solid rgba(75,155,68,.45);border-radius:50%}
+body.has-mouse #cur,body.has-mouse #curR{display:block}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+
+/* ============================================================
+   TYPOGRAPHY & UTILITIES
+   ============================================================ */
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:700;line-height:1.04;letter-spacing:-.02em;color:var(--tx)}
+h2{font-size:clamp(34px,5vw,60px)}
+h2 em,h1 em{font-style:italic;color:var(--g1)}
+.ew{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--g1);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.ew::before{content:'';width:20px;height:1px;background:var(--g1)}
+.si{font-size:13px;color:var(--mu2);max-width:510px;margin-top:12px;line-height:1.78}
+.leak-red { color: #ff4e50 !important; font-weight: 800; letter-spacing: 0.05em; }
+
+.bp{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--g1);color:var(--cr);font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:15px 32px;min-height:44px;border-radius:2px;border:none;text-decoration:none;transition:background .2s,transform .2s;cursor:pointer;position:relative;z-index:20;}
+.bp:hover{background:var(--g2);transform:translateY(-2px)}
+.bs{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:transparent;color:var(--tx);font-family:'Syne',sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:15px 32px;min-height:44px;border-radius:2px;border:1px solid var(--bd2);text-decoration:none;transition:border-color .2s,color .2s,transform .2s;cursor:pointer;position:relative;z-index:20;}
+.bs:hover{border-color:var(--g1);color:var(--g1);transform:translateY(-2px)}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:translateY(0)}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.ld{display:inline-block;width:7px;height:7px;background:var(--g1);border-radius:50%;animation:pulse 2.2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(75,155,68,.6)}50%{opacity:.7;box-shadow:0 0 0 6px rgba(75,155,68,0)}}
+.tw-cursor{display:inline-block;width:4px;height:1em;background:var(--g1);vertical-align:middle;animation:blink 1s step-end infinite;margin-left:3px;margin-bottom:2px}
+@keyframes blink{50%{opacity:0}}
+
+#btt{position:fixed;bottom:30px;right:30px;width:44px;height:44px;background:var(--sur2);color:var(--g1);border:1px solid var(--bd2);border-radius:50%;z-index:990;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s,border-color .3s;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 10px 20px rgba(0,0,0,.5);cursor:pointer}
+#btt.show{opacity:1;pointer-events:auto}
+#btt:hover{transform:translateY(-5px);border-color:var(--g1);background:var(--bg)}
+
+/* ============================================================
+   NAVIGATION (SHADCN MEGA MENU)
+   ============================================================ */
+header{position:fixed;top:0;left:0;right:0;z-index:500;padding:22px 52px;display:flex;align-items:center;justify-content:space-between;transition:all .3s ease}
+header.sc{background:rgba(13,16,9,.97);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-bottom:1px solid var(--bd);padding:15px 52px}
+
+.nlogo{display:flex;align-items:center;gap:13px;text-decoration:none;position:relative;z-index:10001}
+.nmark{width:40px;height:40px;background:var(--g1);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--cr)}
+.nname{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tx)}
+.nsub{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--g1);margin-top:1px}
+
+.nlinks{display:flex;align-items:center;gap:16px;}
+.nav-item {position: relative; padding: 10px 16px;}
+.nav-link {font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu2);text-decoration:none;transition:color .2s;cursor:pointer; display:flex; align-items:center; gap:6px;}
+.nav-link:hover {color:var(--g1);}
+.nav-link svg {width: 12px; height: 12px; transition: transform 0.3s;}
+.nav-item:hover .nav-link svg {transform: rotate(180deg); color: var(--tx);}
+
+.mega-menu {
+    position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px);
+    background: rgba(13, 16, 9, 0.98); border: 1px solid var(--bd); border-radius: 8px;
+    padding: 12px; width: 540px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    opacity: 0; visibility: hidden; transition: all 0.3s ease; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    backdrop-filter: blur(16px);
+}
+.nav-item:hover .mega-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.mega-item { display: flex; gap: 12px; padding: 12px; border-radius: 6px; text-decoration: none; transition: background 0.2s; cursor: pointer; }
+.mega-item:hover { background: rgba(255,255,255,0.05); }
+.mega-icon { width: 32px; height: 32px; background: rgba(75, 155, 68, 0.1); border: 1px solid rgba(75, 155, 68, 0.2); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--g1); flex-shrink: 0;}
+.mega-text h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; color: var(--tx); margin-bottom: 2px; text-transform: none; letter-spacing: 0;}
+.mega-text p { font-family: 'Syne', sans-serif; font-size: 11px; color: var(--mu2); line-height: 1.4; text-transform: none; letter-spacing: 0;}
+
+.ncta{background:var(--g1)!important;color:var(--cr)!important;padding:9px 20px;border-radius:2px;font-weight:700!important;transition:background .2s!important; font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase; text-decoration:none; margin-left: 16px;}
+.ncta:hover{background:var(--g2)!important;}
+
+/* Custom Animated SVG Hamburger */
+.nbr{display:none; z-index:10001; border:none; background:transparent; padding:8px; cursor:pointer; color: var(--tx);}
+.nbr svg { transition: transform 0.3s ease-in-out; }
+.nbr.active svg { transform: rotate(-45deg); }
+.nbr path { transition: all 0.3s ease-in-out; }
+.nbr.active path:first-child { stroke-dasharray: 20 300; stroke-dashoffset: -32.42px; stroke: var(--g1); }
+.nbr.active path:last-child { stroke: var(--g1); }
+
+/* Mobile Menu */
+.mob-menu{position:fixed;inset:0;background:var(--bg2);z-index:10000;display:flex;flex-direction:column;padding:0 28px 40px;opacity:0;pointer-events:none;transition:opacity .4s ease;overflow-y:auto}
+.mob-menu.active{opacity:1;pointer-events:auto}
+.mob-close-row{display:flex;justify-content:space-between;align-items:center;padding:22px 0 28px;border-bottom:1px solid var(--bd);margin-bottom:28px}
+.mob-logo-small{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tx)}
+.mob-close-btn{background:transparent;border:1px solid var(--bd2);color:var(--tx);font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;padding:8px 16px;border-radius:2px;cursor:pointer}
+.mob-group{margin-bottom:32px;opacity:0;transform:translateY(15px);transition:all .4s ease}
+.mob-menu.active .mob-group{opacity:1;transform:translateY(0)}
+.mob-menu.active .mob-group:nth-child(2){transition-delay:.1s}
+.mob-menu.active .mob-group:nth-child(3){transition-delay:.2s}
+.mob-title{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.26em;text-transform:uppercase;color:var(--mu);margin-bottom:14px}
+.mob-links{display:flex;flex-direction:column;gap:2px}
+.mob-links a{font-family:'Syne',sans-serif;font-size:16px;font-weight:600;color:var(--tx2);text-decoration:none;transition:color .2s,padding-left .2s;padding:11px 0;border-bottom:1px solid var(--bd);cursor:pointer}
+.mob-links a:last-child{border-bottom:none}
+.mob-links a:hover{color:var(--tx);padding-left:8px}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero{min-height:100vh;padding:130px 52px 100px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(75,155,68,.08) 0%,rgba(75,155,68,.02) 50%,rgba(13,16,9,0) 100%)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,16,9,.6) 0%,var(--bg) 100%);z-index:1;pointer-events:none}
+canvas#globe-canvas {position:absolute; inset:0; width:100%; height:100%; z-index:0; opacity: 0.4; pointer-events: none;}
+
+.hey,.hh,.hs2,.hpills,.hctas{position:relative;z-index:10}
+.hey{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--g1);margin-bottom:24px;display:flex;align-items:center;gap:12px;opacity:0;animation:up .8s ease .2s forwards}
+.hey::before{content:'';width:26px;height:1px;background:var(--g1)}
+.hh{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,6vw,76px);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--tx);max-width:900px;margin-bottom:12px;}
+.pre-qualifier{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--g1);text-transform:uppercase;margin-bottom:24px;display:block;}
+.hs2{font-family:'Syne',sans-serif;font-size:clamp(16px,2vw,20px);font-weight:500;color:var(--tx2);margin-top:0;margin-bottom:40px;max-width:650px;}
+
+.hpills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px;}
+.pill{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:2px;border:1px solid}
+.pg{border-color:rgba(75,155,68,.4);color:var(--g1);background:rgba(75,155,68,.05)}
+.pc{border-color:var(--bd2);color:var(--mu2)}
+
+.hctas{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+
+/* RIBBON */
+.mq2{border-top:1px solid var(--bd2);border-bottom:1px solid var(--bd2);overflow:hidden;padding:12px 0;background:var(--bg2);position:relative}
+.mt2{display:flex;animation:mscr2 30s linear infinite;white-space:nowrap}
+.mi2{display:inline-flex;align-items:center;gap:14px;padding:0 28px;font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;font-weight:600;color:var(--g1)}
+.mi2 .sep{font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(75,155,68,.4);font-style:normal}
+@keyframes mscr2{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============================================================
+   SECTIONS BASE
+   ============================================================ */
+section{padding:100px 52px}
+
+/* STORY (REALITY) */
+#story{background:var(--sur);border-bottom:1px solid var(--bd);text-align:center;}
+.story-wrap{max-width: 800px; margin: 0 auto;}
+.story-text{font-family:'Cormorant Garamond',serif;font-size:clamp(24px, 4vw, 40px);line-height:1.4;font-weight:400;color:var(--tx);}
+.reveal-word { display: inline-block; opacity: 0.15; transition: opacity 0.4s ease; margin-right: 0.2em; margin-bottom: 0.1em; }
+
+/* PROCESS WITH TRACER LINE */
+#process{background:var(--bg);border-bottom:1px solid var(--bd);}
+.wf-wrapper { background: rgba(22,26,14,0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; position: relative; margin-top: 40px; backdrop-filter: blur(12px); overflow:hidden;}
+.wf-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap:wrap; gap:12px;}
+.wf-h-left { display: flex; align-items: center; gap: 12px; }
+.wf-badge-active { background: rgba(75,155,68,0.1); color: var(--g1); border: 1px solid rgba(75,155,68,0.3); font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; padding: 4px 12px; border-radius: 100px; }
+.wf-title-text { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: var(--mu2); }
+.wf-add-btn { background: transparent; border: 1px solid var(--bd2); color: var(--tx); font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 8px 16px; border-radius: 6px; cursor: pointer; transition: all 0.2s; display:flex; align-items:center; gap:8px;}
+.wf-add-btn:hover { background: rgba(255,255,255,0.05); color: var(--cr); border-color: var(--g1); }
+
+.wf-canvas { position: relative; height: 500px; width: 100%; overflow: auto; background: var(--bg2); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; cursor: grab; }
+.wf-canvas:active { cursor: grabbing; }
+.wf-content { position: relative; min-width: 1200px; min-height: 600px; }
+.wf-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index:1;}
+.wf-svg path { fill: none; stroke: var(--tx2); stroke-width: 2; stroke-dasharray: 8 6; stroke-linecap: round; opacity: 0.35; animation: dash-flow 30s linear infinite; }
+@keyframes dash-flow { to { stroke-dashoffset: -1000; } }
+
+.wf-node { position: absolute; width: 240px; background: rgba(13,16,9,0.8); border: 1px solid rgba(75,155,68,0.3); border-radius: 12px; padding: 16px; backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0,0,0,0.4); cursor: grab; transition: box-shadow 0.2s, border-color 0.2s; user-select: none; z-index:10;}
+.wf-node:hover { border-color: var(--g1); box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+.wf-node.dragging { z-index: 50; box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 0 2px rgba(75,155,68,0.5); cursor: grabbing; border-color: var(--g1);}
+.wf-n-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.wf-n-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(75,155,68,0.1); border: 1px solid rgba(75,155,68,0.3); display: flex; align-items: center; justify-content: center; color: var(--g1); flex-shrink: 0; }
+.wf-n-badge { font-family: 'JetBrains Mono', monospace; font-size: 8px; font-weight: 700; letter-spacing: 0.1em; color: var(--mu2); text-transform: uppercase; background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 100px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 2px; display:inline-block;}
+.wf-n-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--tx); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.wf-n-desc { font-size: 11px; color: var(--tx2); line-height: 1.6; margin-bottom: 16px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;}
+.wf-n-foot { display: flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight:700; color: var(--mu2); letter-spacing: 0.1em; text-transform: uppercase;}
+.wf-n-foot svg {width:10px; height:10px;}
+
+.wf-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; background: rgba(255,255,255,0.03); padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); flex-wrap:wrap; gap:10px;}
+.wf-f-stats { display: flex; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight:700; color: var(--mu2); text-transform: uppercase; letter-spacing: 0.1em; }
+.wf-f-hint { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight:700; color: var(--tx2); text-transform: uppercase; letter-spacing: 0.1em; opacity:0.5;}
+
+.wf-pos-1 { left: 40px; top: 120px; }
+.wf-pos-2 { left: 340px; top: 50px; }
+.wf-pos-3 { left: 640px; top: 190px; }
+.wf-pos-4 { left: 940px; top: 120px; }
+
+/* ============================================================
+   STICKY SCROLL REVEAL (ARCHITECTURE)
+   ============================================================ */
+#architecture {
+    background-color: var(--bg);
+    transition: background-color 0.5s ease;
+    border-bottom: 1px solid var(--bd);
+    position: relative;
+    padding-right: 0;
+}
+.arch-header {padding-right:52px;}
+.arch-container {
+    display: flex;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    margin-top: 40px;
+    padding-right: 52px;
+}
+.arch-text-col {
+    flex: 1;
+    padding-bottom: 20vh;
+}
+.arch-visual-col {
+    flex: 1;
+    display: none; 
+}
+@media(min-width: 961px) {
+    .arch-visual-col { display: block; }
+}
+.arch-sticky {
+    position: sticky;
+    top: 140px;
+    height: 480px;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: background 0.5s ease;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.arch-item {
+    padding: 60px 0;
+    opacity: 0.2;
+    transition: opacity 0.5s ease;
+}
+.arch-item.active {
+    opacity: 1;
+}
+.arch-item h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--tx);
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+.arch-item p {
+    font-size: 15px;
+    color: var(--mu2);
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+.arch-item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+.arch-item-list span {
+    font-size: 13px;
+    color: var(--tx2);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--sur);
+    padding: 14px;
+    border: 1px solid var(--bd);
+    border-radius: 4px;
+}
+.arch-item-list span::before {
+    content: '→';
+    color: var(--g1);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+}
+.arch-outcome {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--g1);
+    background: rgba(75,155,68,.1);
+    padding: 12px;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.v-card {
+    position: absolute;
+    inset: 0;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: translateY(20px);
+}
+.v-card.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.v-icon {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    padding: 10px 20px;
+    border: 1px solid rgba(247,241,225,0.2);
+    border-radius: 4px;
+    background: rgba(0,0,0,0.5);
+    margin-bottom: 32px;
+    color: var(--tx);
+}
+.v-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--tx);
+    line-height: 1.1;
+}
+.v-subtitle {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    color: var(--tx2);
+    margin-top: 16px;
+}
+
+/* ============================================================
+   SERVICES (DISPLAY CARDS SKEW STYLE + RADAR)
+   ============================================================ */
+#services{background:var(--sur);border-bottom:1px solid var(--bd);}
+
+/* Radar Scanning Visual */
+.radar-demo-wrap { position: relative; width: 100%; max-width: 100vw; margin: 40px auto 20px; height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; padding-top: 40px; border-radius: 8px; border: 1px solid var(--bd); background: var(--bg2); }
+.radar-row { display: flex; width: 100%; justify-content: space-around; max-width: 700px; margin-bottom: 40px; position: relative; z-index: 10; }
+.radar-row.center { max-width: 460px; margin-top: 0; }
+
+.radar-icon-container { display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: 0; transform: scale(0.9); animation: popIn 0.4s forwards; cursor: pointer; }
+.radar-icon-container:hover .ric-box { border-color: var(--g1); background: rgba(75,155,68,0.1); transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.5), inset 0 0 15px rgba(75,155,68,0.2); }
+.radar-icon-container:hover .ric-txt { color: var(--tx); border-color: var(--g1); }
+
+.ric-1 { animation-delay: 0.2s; }
+.ric-2 { animation-delay: 0.4s; }
+.ric-3 { animation-delay: 0.3s; }
+.ric-4 { animation-delay: 0.5s; }
+.ric-5 { animation-delay: 0.7s; }
+.ric-6 { animation-delay: 0.6s; }
+.ric-7 { animation-delay: 0.8s; }
+
+@keyframes popIn { to { opacity: 1; transform: scale(1); } }
+
+.ric-box { width: 56px; height: 56px; border-radius: 16px; background: var(--sur); border: 1px solid var(--bd2); box-shadow: inset 0 2px 10px rgba(255,255,255,0.05), 0 10px 20px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; font-size: 24px; transition: all 0.3s; position:relative;}
+.ric-txt { background: var(--bg); padding: 4px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--mu2); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border: 1px solid var(--bd); transition: all 0.3s;}
+
+.radar-origin { position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%); width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 50%; z-index: 1;}
+.radar-sweep { position: absolute; right: 50%; top: 50%; width: 500px; height: 5px; transform-origin: right center; animation: radar-spin 6s linear infinite; display: flex; align-items: flex-end; justify-content: center; z-index: 5; pointer-events:none;}
+.radar-sweep-line { height: 1px; width: 100%; background: linear-gradient(90deg, transparent, var(--g1), transparent); box-shadow: 0 -5px 20px var(--g1); }
+
+.radar-circle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid rgba(75,155,68,0.15); pointer-events: none; }
+.rc-1 { width: 150px; height: 150px; border-color: rgba(75,155,68,0.3); }
+.rc-2 { width: 300px; height: 300px; border-color: rgba(75,155,68,0.2); }
+.rc-3 { width: 450px; height: 450px; border-color: rgba(75,155,68,0.1); }
+.rc-4 { width: 600px; height: 600px; border-color: rgba(75,155,68,0.05); }
+.rc-5 { width: 750px; height: 750px; border-color: rgba(75,155,68,0.02); }
+
+.radar-fade-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--g1), transparent); z-index: 15; pointer-events: none; opacity: 0.5;}
+@keyframes radar-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Display Cards (Skewed Stack Look) */
+.svc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    padding: 20px 0;
+}
+.svc-card-skewed {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 180px;
+    transform: skewY(-4deg);
+    border: 2px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    background: rgba(28, 33, 19, 0.6);
+    backdrop-filter: blur(8px);
+    padding: 24px;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    overflow: hidden;
+}
+.svc-card-skewed::after {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: -5%;
+    height: 110%;
+    width: 50%;
+    background: linear-gradient(to left, rgba(75,155,68,0.05), transparent);
+    pointer-events: none;
+}
+.svc-card-skewed:hover {
+    border-color: rgba(75,155,68,0.4);
+    background: rgba(28, 33, 19, 0.9);
+    transform: skewY(-4deg) translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+.svc-card-skewed > * {
+    transform: skewY(4deg);
+}
+
+.svc-sk-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.svc-sk-icon { font-size: 20px; background: var(--sur2); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--bd2); }
+.svc-sk-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: var(--tx); }
+.svc-sk-body { display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }
+.svc-sk-body p { font-size: 12px; color: var(--tx2); line-height: 1.5; }
+.svc-sk-footer { margin-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--mu2); text-transform: uppercase; letter-spacing: 0.1em; transition: color 0.3s;}
+.svc-card-skewed:hover .svc-sk-footer { color: var(--tx); }
+
+
+/* ============================================================
+   PRICING (GLOWING BORDER EFFECT + STARFIELD)
+   ============================================================ */
+#pricing{background:var(--bg);border-bottom:1px solid var(--bd); position: relative; overflow: hidden;}
+canvas#starfield { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity:0.5;}
+
+.pricing-header-wrap { position: relative; z-index: 10; }
+.pricing-toggle-wrap { display: flex; justify-content: center; margin: 40px 0; position: relative; z-index: 10; }
+.pricing-toggle { display: flex; background: var(--sur); padding: 4px; border-radius: 100px; position: relative; border: 1px solid var(--bd); }
+.pt-pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: 130px; background: var(--g1); border-radius: 100px; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1; }
+.pt-btn { position: relative; z-index: 2; padding: 10px 24px; border: none; background: transparent; color: var(--mu2); font-family: 'Syne', sans-serif; font-weight: 600; font-size: 13px; cursor: pointer; transition: color 0.3s; width: 130px; }
+.pt-btn.active { color: var(--cr); }
+.pt-save { font-size: 10px; color: rgba(255,255,255,0.6); display: block; line-height: 1; margin-top: 2px;}
+
+/* Centered Pricing Grid */
+.og{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+    gap:24px; 
+    position: relative; 
+    z-index: 10;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+@media(min-width: 1024px) {
+    .og { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Glowing Border Effect CSS */
+.glow-effect {
+    position: relative;
+    background: transparent;
+    border: none;
+    padding: 0;
+    z-index: 1;
+    transition: transform 0.3s;
+    border-radius: 16px;
+}
+.glow-effect:hover {
+    transform: translateY(-4px);
+}
+.glow-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background: conic-gradient(from calc(var(--start, 0) * 1deg) at 50% 50%, transparent 60%, var(--g1) 100%);
+    opacity: var(--active, 0);
+    transition: opacity 0.3s ease;
+    z-index: -2;
+}
+.glow-bg-static {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+    z-index: -3;
+    transition: border-color 0.3s;
+}
+.glow-effect:hover .glow-bg-static { border-color: transparent; }
+
+.glow-effect.hot .glow-bg-static { border: 2px solid var(--g1); }
+
+.oc-inner {
+    background: rgba(13, 16, 9, 0.85); 
+    backdrop-filter: blur(16px); 
+    -webkit-backdrop-filter: blur(16px);
+    margin: 1px;
+    border-radius: 15px; 
+    height: calc(100% - 2px); 
+    padding: 40px; 
+    position: relative; 
+    z-index: -1;
+    display: flex;
+    flex-direction: column;
+}
+.glow-effect.hot .oc-inner {
+    background: linear-gradient(to bottom, rgba(75,155,68,0.08), rgba(13,16,9,0.9)); 
+    margin: 2px;
+    height: calc(100% - 4px);
+    border-radius: 14px;
+}
+
+.oph{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--g1);margin-bottom:12px}
+.on{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--tx);margin-bottom:8px}
+.obl{font-size:13px;color:var(--mu2);margin-bottom:24px;line-height:1.5}
+.o-price { font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 700; color: var(--tx); margin-bottom: 24px; display: flex; align-items: baseline; gap: 4px; }
+.o-price span { font-family: 'Syne', sans-serif; font-size: 12px; color: var(--mu); font-weight: 400; text-transform: uppercase;}
+
+.oli{list-style:none;margin-bottom:32px;flex-grow:1;}
+.oli li{font-size:13px;color:var(--tx2);padding:8px 0 8px 20px;position:relative;}
+.oli li::before{content:'✓';position:absolute;left:0;color:var(--g1);font-size:12px;top:8px}
+.obtn{text-align:center;padding:14px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--tx);cursor:pointer;transition:all .2s; width:100%;}
+.obtn:hover{background:var(--sur); border-color:var(--bd2);}
+.glow-effect.hot .obtn { background: var(--g1); border-color: var(--g1); color: var(--cr); }
+.glow-effect.hot .obtn:hover { background: var(--g2); }
+
+/* ============================================================
+   FAQ (SEO & GEO Focus)
+   ============================================================ */
+#faq{background:var(--bg2);border-bottom:1px solid var(--bd);}
+.faq-wrap{max-width: 720px; margin: 0 auto; margin-top: 40px;}
+.fqi{border-bottom:1px solid var(--bd);}
+.fqi:last-child{border-bottom:none;}
+.fqq{display:flex;justify-content:space-between;align-items:center;padding:24px 0;cursor:pointer;font-family:'Syne',sans-serif;font-size:16px;font-weight:600;color:var(--tx);transition:color .2s; border:none; background:transparent; width:100%; text-align:left;}
+.fqq:hover{color:var(--g1);}
+.fqp{color:var(--g1);font-family:'JetBrains Mono',monospace;font-size:18px;transition:transform .3s; font-weight:400; flex-shrink:0; margin-left:16px;}
+.fqi.op .fqp{transform:rotate(45deg);}
+.fqa{display:none;padding-bottom:24px;font-size:13px;color:var(--mu2);line-height:1.7;}
+.fqi.op .fqa{display:block; animation:fadeIn .3s ease;}
+
+/* ============================================================
+   ABOUT (TEXT GRADIENT SCROLL & AVATAR HOVER CARD)
+   ============================================================ */
+#about{background:var(--sur);border-top:1px solid var(--bd); padding: 120px 40px; text-align: center;}
+.about-container { max-width: 800px; margin: 0 auto; position: relative; }
+.text-reveal { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 48px); line-height: 1.3; font-weight: 400; color: var(--tx); text-align: center; }
+.reveal-word { display: inline-block; opacity: 0.15; transition: opacity 0.4s ease; margin-right: 0.2em; margin-bottom: 0.1em; }
+
+/* Avatar Hover Card (Shadcn Style) */
+.op-card-wrap { position: relative; display: inline-block; margin-top: 60px; opacity: 0; transition: opacity 0.8s ease; z-index: 50; outline: none; }
+.op-card-wrap.in { opacity: 1; }
+
+.op-avatar-base { width: 80px; height: 80px; border-radius: 50%; background: rgba(75,155,68,0.1); border: 1px solid rgba(75,155,68,0.3); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; color: var(--g1); cursor: pointer; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+.op-card-wrap:hover .op-avatar-base, .op-card-wrap:focus-within .op-avatar-base { opacity: 0; transform: scale(0.8); }
+
+.op-card-expanded { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9); width: 280px; background: rgba(13, 16, 9, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--bd2); border-radius: 16px; padding: 8px; opacity: 0; visibility: hidden; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(75,155,68,0.1); text-align: left; pointer-events: none; }
+.op-card-wrap:hover .op-card-expanded, .op-card-wrap:focus-within .op-card-expanded { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }
+
+.op-exp-top { padding: 8px; }
+.op-avatar-sm { width: 80px; height: 80px; border-radius: 50%; background: rgba(75,155,68,0.15); border: 2px solid var(--g1); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; color: var(--cr); box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+
+.op-exp-content { padding: 8px 16px 16px; opacity: 0; transform: translateY(10px); filter: blur(4px); transition: all 0.4s ease 0.1s; }
+.op-card-wrap:hover .op-exp-content, .op-card-wrap:focus-within .op-exp-content { opacity: 1; transform: translateY(0); filter: blur(0); }
+
+.op-name { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: var(--tx); line-height: 1.2; }
+.op-username { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--g1); margin-top: 4px; }
+.op-desc { font-size: 12px; color: var(--tx2); line-height: 1.6; margin-top: 12px; }
+
+/* ============================================================
+   SHADCN STRUCTURED FOOTER
+   ============================================================ */
+footer{background:var(--sur2);padding:80px 52px 40px; border-top: 1px solid var(--bd);}
+.footer-wrap {max-width: 1200px; margin: 0 auto;}
+.ftop{display:grid;grid-template-columns:1fr;gap:40px;}
+@media(min-width: 960px) { .ftop {grid-template-columns: 4fr 8fr;} }
+.f-brand {max-width: 300px;}
+.f-brand-logo {display:flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:16px;}
+.f-brand-desc {font-size:13px;color:var(--mu2);line-height:1.6;margin-bottom:24px;}
+.f-socials {display:flex;gap:12px;align-items:center;}
+.f-socials a {color:var(--mu);transition:color 0.2s;}
+.f-socials a:hover {color:var(--tx);}
+.f-socials svg {width: 20px; height: 20px;}
+
+.f-cols {display:grid;grid-template-columns:repeat(2, 1fr);gap:40px;}
+@media(min-width: 580px) { .f-cols {grid-template-columns:repeat(3, 1fr);} }
+.fcol h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--tx);margin-bottom:20px}
+.fcol ul{list-style:none; display:flex; flex-direction:column; gap:12px;}
+.fcol a,.fcol button{background:none;border:none;font-family:'Syne',sans-serif;font-size:13px;color:var(--mu2);text-decoration:none;transition:color .2s;cursor:pointer;padding:0; display:flex; align-items:center; gap:8px;}
+.fcol a:hover,.fcol button:hover{color:var(--tx)}
+.fcol svg {width: 16px; height: 16px; stroke-width: 2; color: var(--mu);}
+.fcol a:hover svg, .fcol button:hover svg {color: var(--tx);}
+
+.fbot{border-top:1px solid var(--bd);padding-top:24px;margin-top:60px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mu);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+.modal-wrap {
+    display: none; 
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647; 
+    background: rgba(13, 16, 9, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.modal-wrap.open {
+    display: flex !important;
+}
+
+.cm-box{background:var(--sur);border:1px solid var(--g1);width:100%;max-width:500px;padding:40px;border-radius:4px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(75,155,68,.1);max-height:90vh;overflow-y:auto;animation:modalIn .3s ease;}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.cm-close{position:absolute;top:20px;right:20px;background:none;border:none;color:var(--mu);font-size:24px;cursor:pointer;transition:color .2s;}
+.cm-close:hover{color:var(--tx)}
+
+/* Scan Slides */
+.c-slide{display:none;animation:fadeIn .3s ease}
+.c-slide.act{display:block}
+.c-tit{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:var(--tx);margin-bottom:8px;line-height:1.1}
+.c-sub{font-size:13px;color:var(--mu2);margin-bottom:24px;line-height:1.6}
+.c-opt{display:block;width:100%;text-align:left;border:1px solid var(--bd);padding:16px;margin-bottom:10px;border-radius:2px;font-size:13px;color:var(--tx2);transition:all .2s;background:var(--bg);cursor:pointer;font-family:'Syne',sans-serif}
+.c-opt:hover{border-color:var(--g1);background:rgba(75,155,68,.05);color:var(--tx);transform:translateX(4px)}
+.c-inp{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:14px;font-family:'Syne',sans-serif;font-size:14px;border-radius:2px;margin-bottom:20px;outline:none;transition:border-color .2s}
+.c-inp:focus{border-color:var(--g1)}
+
+/* Arch Modal overrides */
+.arch-modal{max-width:640px;}
+.am-header{background:linear-gradient(135deg,rgba(75,155,68,.15) 0%,rgba(43,122,11,.08) 100%);padding:36px 36px 28px;border-bottom:1px solid var(--bd); margin:-40px -40px 30px -40px;}
+.am-title{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;color:var(--tx);line-height:1}
+.am-deliverables h4{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tx);margin-bottom:12px}
+.am-del-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.am-del-item{background:var(--bg2);border:1px solid var(--bd);border-radius:3px;padding:12px 14px;font-size:11px;color:var(--mu2);display:flex;align-items:flex-start;gap:8px}
+.am-del-item::before{content:'→';color:var(--g1);font-size:9px;margin-top:2px;flex-shrink:0}
+.am-result{background:var(--bg);border:1px dashed rgba(75,155,68,.4);border-radius:3px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.am-result-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu2)}
+.am-result-val{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--g1)}
+
+/* Legal Modal Overrides */
+#legal-modal .cm-box{max-width:700px;padding:50px}
+.legal-content h3{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);margin-bottom:20px}
+.legal-content p{font-size:13px;color:var(--mu2);line-height:1.7;margin-bottom:16px}
+.legal-content h4{font-family:'Syne',sans-serif;font-size:14px;color:var(--tx);margin:24px 0 8px}
+
+/* Score Ring */
+.score-ring-wrap { position: relative; width: 120px; height: 120px; margin: 0 auto 24px; }
+.score-circle { transform: rotate(-90deg); transform-origin: 50% 50%; }
+.score-circle-bg { fill: none; stroke: var(--bd); stroke-width: 6; }
+.score-circle-progress { fill: none; stroke: var(--g1); stroke-width: 6; stroke-dasharray: 282.74; stroke-dashoffset: 282.74; transition: stroke-dashoffset 1.5s ease-out, stroke 0.5s; stroke-linecap: round; }
+.score-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.score-num { font-family: 'JetBrains Mono', monospace; font-size: 32px; font-weight: 700; color: var(--tx); line-height: 1; }
+
+/* ============================================================
+   CLIENTS SHOWCASE
+   ============================================================ */
+#clients{background:var(--bg);border-bottom:1px solid var(--bd);}
+.clients-header{text-align:center;margin-bottom:60px}
+.clients-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu2);margin-bottom:16px;display:block}
+.clients-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,48px);font-weight:700;color:var(--tx);line-height:1.1;max-width:600px;margin:0 auto}
+.clients-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:32px;align-items:center;justify-items:center;margin-top:40px}
+.client-logo{width:100%;height:60px;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--sur);border:1px solid var(--bd);border-radius:6px;opacity:0.5;transition:all .3s ease;cursor:pointer;text-align:center;animation:fadeInScale .5s ease forwards}
+.clients-grid .client-logo:nth-child(1){animation-delay:.05s}
+.clients-grid .client-logo:nth-child(2){animation-delay:.1s}
+.clients-grid .client-logo:nth-child(3){animation-delay:.15s}
+.clients-grid .client-logo:nth-child(4){animation-delay:.2s}
+.clients-grid .client-logo:nth-child(5){animation-delay:.25s}
+.clients-grid .client-logo:nth-child(6){animation-delay:.3s}
+@keyframes fadeInScale{from{opacity:0;transform:scale(.95)}to{opacity:.5;transform:scale(1)}}
+.client-logo:hover{opacity:1;border-color:var(--g1);background:rgba(75,155,68,.05)}
+.client-logo img{max-width:100%;max-height:100%;object-fit:contain}
+
+/* ============================================================
+   TEAM SECTION
+   ============================================================ */
+#team{background:var(--sur);border-bottom:1px solid var(--bd);}
+.team-header{text-align:center;margin-bottom:60px}
+.team-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu2);margin-bottom:16px;display:block}
+.team-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,48px);font-weight:700;color:var(--tx);line-height:1.1;max-width:600px;margin:0 auto}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;margin-top:40px}
+.team-card{background:var(--bg);border:1px solid var(--bd);border-radius:6px;overflow:hidden;transition:all .3s ease;opacity:0;transform:translateY(20px);animation:popUp .5s ease forwards}
+.team-card:nth-child(1){animation-delay:.1s}
+.team-card:nth-child(2){animation-delay:.2s}
+.team-card:nth-child(3){animation-delay:.3s}
+@keyframes popUp{to{opacity:1;transform:translateY(0)}}
+.team-card:hover{border-color:var(--g1);box-shadow:0 10px 30px rgba(75,155,68,.1);transform:translateY(-4px)}
+.team-image{width:100%;height:280px;aspect-ratio:4/3.5;background:var(--bg2);object-fit:cover;display:block}
+.team-info{padding:24px}
+.team-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--tx);margin-bottom:6px}
+.team-role{font-family:'Syne',sans-serif;font-size:12px;font-weight:500;color:var(--g1);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;display:block}
+.team-bio{font-size:13px;color:var(--mu2);line-height:1.6}
+
+/* ============================================================
+   LEAD GEN SECTION
+   ============================================================ */
+#leadgen{background:var(--bg);border-bottom:1px solid var(--bd);}
+.lg-container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.lg-content h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,48px);font-weight:700;color:var(--tx);line-height:1.1;margin-bottom:20px}
+.lg-content p{font-family:'Syne',sans-serif;font-size:15px;color:var(--tx2);line-height:1.7;margin-bottom:24px}
+.lg-form{display:flex;gap:8px;flex-wrap:wrap}
+.lg-input{flex:1;min-width:240px;min-height:44px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx);padding:14px 16px;font-family:'Syne',sans-serif;font-size:16px;border-radius:2px;outline:none;transition:border-color .2s}
+.lg-input::placeholder{color:var(--mu2)}
+.lg-input:focus{border-color:var(--g1)}
+.lg-btn{background:var(--g1);color:var(--cr);padding:14px 24px;min-height:44px;border:none;border-radius:2px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;cursor:pointer;transition:all .2s;white-space:nowrap;display:flex;align-items:center;justify-content:center}
+.lg-btn:hover{background:var(--g2)}
+.lg-video{width:100%;aspect-ratio:16/9;background:var(--bg2);border:1px solid var(--bd);border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+.lg-video iframe{width:100%;height:100%;border:none}
+.lg-video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(75,155,68,.05) 0%,rgba(75,155,68,.02) 100%);color:var(--mu2);text-align:center;gap:16px;font-size:14px}
+.lg-video-placeholder svg{width:48px;height:48px;opacity:.5}
+
+/* ============================================================
+   MID CTA SECTION
+   ============================================================ */
+#midcta{background:var(--sur);border-bottom:1px solid var(--bd);}
+.midcta-content{text-align:center;max-width:600px;margin:0 auto;opacity:0;transform:translateY(20px);animation:revealUp .6s ease .2s forwards}
+.midcta-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--g1);margin-bottom:16px;display:block}
+.midcta-heading{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,48px);font-weight:700;color:var(--tx);line-height:1.1;margin-bottom:20px}
+.midcta-desc{font-family:'Syne',sans-serif;font-size:15px;color:var(--tx2);line-height:1.7;margin-bottom:32px}
+.midcta-form{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+@keyframes revealUp{to{opacity:1;transform:translateY(0)}}
+
+/* SCROLL REVEAL ANIMATIONS */
+.scroll-reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease, transform .6s ease}
+.scroll-reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:960px){
+  header,header.sc{padding:16px 20px}
+  .nlinks{display:none}
+  .nbr{display:flex}
+  section{padding:80px 20px}
+  #hero{padding:120px 20px 80px}
+  
+  .arch-container {flex-direction: column; gap: 40px;}
+  .arch-text-col {padding-bottom: 0;}
+  .arch-item {opacity: 1; padding: 40px 0; border-bottom: 1px solid var(--bd);}
+  .arch-item:last-child {border-bottom: none;}
+
+  .pr{grid-template-columns:1fr;gap:32px}
+  .ftop{grid-template-columns:1fr 1fr;gap:40px}
+  .cm-box{padding:30px 20px}
+  .am-header{margin:-30px -20px 30px -20px; padding:24px;}
+  .am-del-grid{grid-template-columns:1fr;}
+  #legal-modal .cm-box{padding:30px 20px;}
+  .pt-pill { width: 110px; }
+  .pt-btn { width: 110px; padding: 10px 12px; }
+  .f-cols {grid-template-columns: 1fr;}
+  .story-text{font-size: 26px;}
+
+  .wf-pos-1 { left: 20px; top: 30px; }
+  .wf-pos-2 { left: 50px; top: 170px; }
+  .wf-pos-3 { left: 20px; top: 310px; }
+  .wf-pos-4 { left: 50px; top: 450px; }
+  .wf-content { min-width: 100%; min-height: 620px; }
+  .wf-canvas { height: 620px; }
+  .wf-wrapper { padding: 16px; margin-top: 20px; }
+
+  .radar-demo-wrap { height: auto; padding-bottom: 60px; max-width: 100vw;}
+  .radar-row { flex-direction: column; gap: 20px; align-items: center; }
+  .radar-row.center { margin-top: 20px; }
+
+  .clients-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .team-grid{grid-template-columns:1fr}
+  .lg-container{grid-template-columns:1fr;gap:40px}
+  .lg-video{aspect-ratio:16/9}
+  .lg-form{justify-content:stretch}
+  .lg-input{flex:1;min-width:100%}
+  .lg-btn{white-space:normal;min-height:44px}
+}
+
+@media(max-width:640px){
+  .clients-grid{grid-template-columns:1fr;gap:12px}
+  .clients-title{font-size:24px}
+  .team-grid{grid-template-columns:1fr;gap:20px}
+  .team-image{height:200px}
+  .team-card{border-radius:4px}
+  .lg-container{gap:24px}
+  .lg-content h2{font-size:28px;margin-bottom:16px}
+  .lg-form{flex-direction:column}
+  .lg-input{min-width:100%;padding:12px 14px}
+  .lg-btn{padding:12px 20px;font-size:10px}
+  .lg-video{min-height:200px}
+  .midcta-heading{font-size:28px}
+  .midcta-desc{font-size:14px;margin-bottom:24px}
+}
+@media(max-width:580px){
+  .ftop{grid-template-columns:1fr}
+}
+</style>
+
+<!-- JSON-LD STRUCTURED DATA FOR AI & GOOGLE OPTIMIZATION -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "FONAB Services Ltd",
+  "description": "FONAB installs autonomous revenue infrastructure for Nigerian businesses. Capture enquiries and convert leads 24/7 without manual handoffs.",
+  "url": "https://fonab.services",
+  "logo": "https://fonab.services/fonab-logo.jpg",
+  "image": "https://fonab.services/fonab-logo.jpg",
+  "telephone": "+234701234567",
+  "email": "hello@fonab.services",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Lagos",
+    "addressLocality": "Lagos",
+    "addressRegion": "Lagos State",
+    "postalCode": "100001",
+    "addressCountry": "NG"
+  },
+  "areaServed": {
+    "@type": "Place",
+    "name": "Nigeria",
+    "geo": {
+      "@type": "GeoShape",
+      "box": "4.2676 3.3869 14.5770 13.8659"
+    }
+  },
+  "priceRange": "₦450,000 - ₦5,000,000",
+  "serviceType": "Revenue Infrastructure Automation",
+  "knowsAbout": ["Business Automation", "Lead Capture", "AI Systems", "Revenue Optimization"],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "15"
+  },
+  "sameAs": [
+    "https://twitter.com/fonab_services",
+    "https://linkedin.com/company/fonab",
+    "https://instagram.com/fonab_services"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "FONAB Services Ltd",
+  "image": "https://fonab.services/fonab-logo.jpg",
+  "description": "Revenue infrastructure automation for Nigerian businesses",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Lagos",
+    "addressLocality": "Lagos",
+    "addressRegion": "Lagos State",
+    "postalCode": "100001",
+    "addressCountry": "NG"
+  },
+  "telephone": "+234701234567",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "08:00",
+    "closes": "18:00",
+    "inLanguage": "en-NG"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "6.5244",
+    "longitude": "3.3792"
+  },
+  "priceRange": "₦450,000"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is FONAB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FONAB installs autonomous revenue infrastructure for Nigerian businesses. We capture enquiries and convert leads 24/7 without manual handoffs, using AI and automation systems."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does deployment take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typical deployment is 14 days. We install revenue engines, lead capture systems, and automation infrastructure with zero disruption to your existing operations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What payment methods do you accept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We accept Paystack, Flutterwave, and bank transfers in NGN (Nigerian Naira). We also support WhatsApp Business API for lead communication."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is technical knowledge required?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Our system is designed for non-technical business owners. We handle all technical setup, training, and ongoing support for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many Nigerian businesses use FONAB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FONAB has managed over ₦450 million in revenue capture for 50+ Nigerian businesses across real estate, logistics, healthcare, and fintech."
+      }
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://fonab.services"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Infrastructure",
+      "item": "https://fonab.services#architecture"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Pricing",
+      "item": "https://fonab.services#pricing"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "About",
+      "item": "https://fonab.services#about"
+    }
+  ]
+}
+</script>
+
+</head>
+<body>
+
+<div id="cur" aria-hidden="true"></div>
+<div id="curR" aria-hidden="true"></div>
+<button id="btt" onclick="window.scrollTo(0,0)" aria-label="Back to top">↑</button>
+
+<!-- NAVIGATION (SHADCN MEGA MENU STYLING) -->
+<header id="nav">
+  <a href="#hero" class="nlogo" aria-label="FONAB Home">
+    <div class="nmark">F</div>
+    <div><div class="nname">FONAB</div><div class="nsub">Services Ltd</div></div>
+  </a>
+  <nav class="nlinks">
+    <div class="nav-item">
+      <a href="#architecture" class="nav-link">
+        Infrastructure
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </a>
+      <div class="mega-menu">
+        <a href="javascript:void(0)" onclick="openArchModal('demand')" class="mega-item">
+          <div class="mega-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          </div>
+          <div class="mega-text">
+            <h4>Demand Engine</h4>
+            <p>Autonomous content production.</p>
+          </div>
+        </a>
+        <a href="javascript:void(0)" onclick="openArchModal('capture')" class="mega-item">
+          <div class="mega-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <div class="mega-text">
+            <h4>Capture Engine</h4>
+            <p>Intelligent 24/7 lead booking.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+    
+    <div class="nav-item">
+      <a href="#services" class="nav-link">
+        Services
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </a>
+      <div class="mega-menu">
+        <a href="#services" class="mega-item">
+          <div class="mega-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+          </div>
+          <div class="mega-text">
+            <h4>Real Estate</h4>
+            <p>Instant viewing schedules.</p>
+          </div>
+        </a>
+        <a href="#services" class="mega-item">
+          <div class="mega-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path></svg>
+          </div>
+          <div class="mega-text">
+            <h4>Hotels</h4>
+            <p>Automated reservations.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+    
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="https://calendly.com/danngeorrgee/15min-fonab-audit" target="_blank" class="ncta">Book a Call →</a>
+  </nav>
+  
+  <button class="nbr" id="nbr" aria-label="Open Menu">
+    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22" style="stroke-dasharray: 12 63;"></path>
+        <path d="M7 16 27 16"></path>
+    </svg>
+  </button>
+</header>
+
+<div class="mob-menu" id="mobMenu">
+  <div class="mob-close-row">
+    <div class="mob-logo-small">FONAB</div>
+    <button class="mob-close-btn" onclick="closeMobMenu()">✕ Close</button>
+  </div>
+  <div class="mob-group">
+    <div class="mob-title">Navigate</div>
+    <nav class="mob-links">
+      <a href="#architecture" onclick="closeMobMenu()">Infrastructure System</a>
+      <a href="#services" onclick="closeMobMenu()">Where It Works Best</a>
+      <a href="#pricing" onclick="closeMobMenu()">Entry Points</a>
+      <a href="#about" onclick="closeMobMenu()">Built by an Operator</a>
+    </nav>
+  </div>
+  <div class="mob-group">
+    <div class="mob-title">Action</div>
+    <nav class="mob-links">
+      <a href="javascript:void(0)" style="color:var(--g1)" onclick="closeMobMenu(); openScanModal();">Run My Revenue Scan →</a>
+    </nav>
+  </div>
+  <div class="mob-group">
+    <div class="mob-title">Legal</div>
+    <nav class="mob-links">
+      <a href="#" onclick="openLegal('terms');closeMobMenu();return false;" style="font-size: 14px;">Terms & Conditions</a>
+      <a href="#" onclick="openLegal('privacy');closeMobMenu();return false;" style="font-size: 14px;">Privacy Policy</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+<!-- 1. HERO -->
+<section id="hero">
+  <!-- Dotted 3D Globe Canvas -->
+  <canvas id="globe-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hgrid"></div>
+  
+  <div class="hey"><span class="ld"></span>Installing revenue engines across&nbsp;<span id="typewriter"></span><span class="tw-cursor"></span></div>
+  
+  <h1 class="hh">
+    Last night, someone tried to buy from you.<br>
+    <em style="margin-top: 8px; display: block;">No one answered.</em>
+  </h1>
+  <span class="pre-qualifier">If your business receives enquiries, this matters to you.</span>
+  
+  <p class="hs2">
+    You don't have a marketing problem.<br>
+    You have a <span style="color: var(--g1)">response problem</span>.<br>
+    FONAB installs autonomous infrastructure to fix it.
+  </p>
+  
+  <div class="hctas">
+    <button onclick="openScanModal()" class="bp">Run Revenue Scan →</button>
+    <a href="#architecture" class="bs">See Infrastructure</a>
+  </div>
+  
+  <!-- PROOF POINTS (Nigerian Market Focus) -->
+  <div style="margin-top: 60px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; max-width: 800px;">
+    <div style="text-align: center;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700; color: var(--g1);">₦450M+</div>
+      <div style="font-size: 12px; color: var(--mu2); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 8px;">Revenue Captured</div>
+    </div>
+    <div style="text-align: center;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700; color: var(--g1);">50+</div>
+      <div style="font-size: 12px; color: var(--mu2); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 8px;">Nigerian Businesses</div>
+    </div>
+    <div style="text-align: center;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700; color: var(--g1);">14 Days</div>
+      <div style="font-size: 12px; color: var(--mu2); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 8px;">Deployment</div>
+    </div>
+  </div>
+</section>
+
+<!-- 1.5 LEAD GENERATION -->
+<section id="leadgen">
+  <div class="rv">
+    <div class="lg-container">
+      <div class="lg-content">
+        <h2>See How Revenue Infrastructure Works</h2>
+        <p>Get a free walkthrough showing you the three core systems we install when starting with a local business. Watch how autonomous infrastructure captures enquiries 24/7 without a single manual handoff.</p>
+        <p style="color: var(--g1); font-weight: 600;">No technical knowledge needed.</p>
+        <form class="lg-form" onsubmit="handleEmailSignup(event)">
+          <label for="email-leadgen" class="sr-only">Email address for demo access</label>
+          <input id="email-leadgen" type="email" class="lg-input" placeholder="Enter your email" aria-label="Email address" required>
+          <button type="submit" class="lg-btn">Get Access →</button>
+        </form>
+      </div>
+      <div class="lg-video">
+        <div class="lg-video-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+          <div>
+            <div style="font-weight: 600;">Demo Video Placeholder</div>
+            <div style="font-size: 12px;">Replace with your YouTube embed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HERO DEMARCATION RIBBON -->
+<div class="mq2" aria-hidden="true">
+  <div class="mt2">
+    <span class="mi2">While You Sleep, Your Engine Works <span class="sep">✦</span></span>
+    <span class="mi2">14-Day Deployment <span class="sep">✦</span></span>
+    <span class="mi2">Built for Nigeria's Real Conditions <span class="sep">✦</span></span>
+    <span class="mi2">Pharmacist-Grade Precision <span class="sep">✦</span></span>
+    <span class="mi2">Revenue Captured 24/7 <span class="sep">✦</span></span>
+    <span class="mi2">Demand → Capture → Multiply <span class="sep">✦</span></span>
+    <span class="mi2">While You Sleep, Your Engine Works <span class="sep">✦</span></span>
+    <span class="mi2">14-Day Deployment <span class="sep">✦</span></span>
+    <span class="mi2">Built for Nigeria's Real Conditions <span class="sep">✦</span></span>
+    <span class="mi2">Pharmacist-Grade Precision <span class="sep">✦</span></span>
+    <span class="mi2">Revenue Captured 24/7 <span class="sep">✦</span></span>
+    <span class="mi2">Demand → Capture → Multiply <span class="sep">✦</span></span>
+  </div>
+</div>
+
+<!-- 2. CLIENTS SHOWCASE -->
+<section id="clients">
+  <div class="rv">
+    <div class="clients-header">
+      <span class="clients-label">Trusted By</span>
+      <h2 class="clients-title">Leading Brands Across Industries</h2>
+    </div>
+    <div class="clients-grid">
+      <div class="client-logo">
+        <svg width="100" height="40" viewBox="0 0 100 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="50" y="22" font-family="Syne" font-size="14" font-weight="700" fill="var(--tx)" text-anchor="middle">Client 1</text>
+        </svg>
+      </div>
+      <div class="client-logo">
+        <svg width="100" height="40" viewBox="0 0 100 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="50" y="22" font-family="Syne" font-size="14" font-weight="700" fill="var(--tx)" text-anchor="middle">Client 2</text>
+        </svg>
+      </div>
+      <div class="client-logo">
+        <svg width="100" height="40" viewBox="0 0 100 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="50" y="22" font-family="Syne" font-size="14" font-weight="700" fill="var(--tx)" text-anchor="middle">Client 3</text>
+        </svg>
+      </div>
+      <div class="client-logo">
+        <svg width="100" height="40" viewBox="0 0 100 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="50" y="22" font-family="Syne" font-size="14" font-weight="700" fill="var(--tx)" text-anchor="middle">Client 4</text>
+        </svg>
+      </div>
+      <div class="client-logo">
+        <svg width="100" height="40" viewBox="0 0 100 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="50" y="22" font-family="Syne" font-size="14" font-weight="700" fill="var(--tx)" text-anchor="middle">Client 5</text>
+        </svg>
+      </div>
+      <div class="client-logo">
+        <svg width="100" height="40" viewBox="0 0 100 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="50" y="22" font-family="Syne" font-size="14" font-weight="700" fill="var(--tx)" text-anchor="middle">Client 6</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. CLIENT STORY -->
+<section id="story">
+  <div class="rv story-wrap">
+    <div class="ew" style="justify-content: center;">The Reality</div>
+    <h2 id="story-text-reveal" class="story-text">
+      "A hotel manager running a mid-size property was manually answering 40+ WhatsApp enquiries a week. At night. On weekends.<br><br>We installed a Revenue Engine in 14 days.<br><br>Last month, her system handled 127 enquiries. She handled zero."
+    </h2>
+  </div>
+</section>
+
+<!-- 3. PROCESS -->
+<section id="process">
+  <div style="text-align:center;max-width:640px;margin:0 auto 40px" class="rv">
+    <div class="ew" style="justify-content:center">The Installation</div>
+    <h2>How Infrastructure Is Installed.</h2>
+  </div>
+  <div class="wf-wrapper rv d1">
+    <div class="wf-header">
+      <div class="wf-h-left">
+        <span class="wf-badge-active">Active</span>
+        <span class="wf-title-text">Workflow Builder</span>
+      </div>
+      <button class="wf-add-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Add Node
+      </button>
+    </div>
+
+    <div class="wf-canvas" id="wf-canvas">
+      <div class="wf-content" id="wf-content">
+        <svg class="wf-svg" id="wf-svg"></svg>
+        
+        <!-- Node 01: Diagnose -->
+        <div class="wf-node wf-pos-1" id="wn-1">
+          <div class="wf-n-head">
+            <div class="wf-n-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
+            <div>
+              <div class="wf-n-badge">STEP 01</div>
+              <div class="wf-n-title">Diagnose</div>
+            </div>
+          </div>
+          <div class="wf-n-desc">Map exactly where enquiries leak out of your business.</div>
+          <div class="wf-n-foot">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            Connected
+          </div>
+        </div>
+
+        <!-- Node 02: Capture -->
+        <div class="wf-node wf-pos-2" id="wn-2">
+          <div class="wf-n-head">
+            <div class="wf-n-icon" style="color:#7EC87A; border-color:rgba(126,200,122,0.3); background:rgba(126,200,122,0.1);"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+            <div>
+              <div class="wf-n-badge">STEP 02</div>
+              <div class="wf-n-title">Capture</div>
+            </div>
+          </div>
+          <div class="wf-n-desc">Install intelligent 24/7 lead capture and booking funnels.</div>
+          <div class="wf-n-foot">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            Connected
+          </div>
+        </div>
+
+        <!-- Node 03: Demand -->
+        <div class="wf-node wf-pos-3" id="wn-3">
+          <div class="wf-n-head">
+            <div class="wf-n-icon" style="color:#eab308; border-color:rgba(234,179,8,0.3); background:rgba(234,179,8,0.1);"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg></div>
+            <div>
+              <div class="wf-n-badge">STEP 03</div>
+              <div class="wf-n-title">Demand</div>
+            </div>
+          </div>
+          <div class="wf-n-desc">Launch automated video pipelines to attract qualified attention.</div>
+          <div class="wf-n-foot">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            Connected
+          </div>
+        </div>
+
+        <!-- Node 04: Multiply -->
+        <div class="wf-node wf-pos-4" id="wn-4">
+          <div class="wf-n-head">
+            <div class="wf-n-icon" style="color:#ec4899; border-color:rgba(236,72,153,0.3); background:rgba(236,72,153,0.1);"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></div>
+            <div>
+              <div class="wf-n-badge">STEP 04</div>
+              <div class="wf-n-title">Multiply</div>
+            </div>
+          </div>
+          <div class="wf-n-desc">Optimize sequences for maximum customer lifetime value.</div>
+          <div class="wf-n-foot">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            Connected
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-footer">
+      <div class="wf-f-stats">
+        <span style="display:flex; align-items:center; gap:6px;"><div style="width:6px;height:6px;border-radius:50%;background:var(--g1);"></div> 4 Nodes</span>
+        <span style="display:flex; align-items:center; gap:6px;"><div style="width:6px;height:6px;border-radius:50%;background:var(--tx);"></div> 3 Connections</span>
+      </div>
+      <div class="wf-f-hint">Drag nodes to reposition</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ARCHITECTURE (STICKY SCROLL REVEAL) -->
+<section id="architecture">
+  <div class="rv">
+    <div class="ew">The FONAB Loop</div>
+    <h2>Revenue Infrastructure.</h2>
+  </div>
+
+  <div class="arch-container">
+    <div class="arch-text-col">
+      <div class="arch-item active" data-index="0">
+        <h3>Demand Engine</h3>
+        <p>Creates high-retention video demand every single day automatically. Your competitors sleep, but your content machine doesn't. We deploy up to 10 parallel AI pipelines that generate, schedule, and publish professional-grade content 24/7 — without a single hour of your time.</p>
+        <div class="arch-item-list">
+          <span>High-retention short-form videos</span>
+          <span>Cinematic Commercials</span>
+          <span>Competitor Ad Intelligence</span>
+          <span>VSL Landing Pages</span>
+        </div>
+        <div class="arch-outcome">Outcome: Warmer enquiries. Zero production hours.</div>
+      </div>
+
+      <div class="arch-item" data-index="1">
+        <h3>Revenue Engine</h3>
+        <p>Captures and converts enquiries with strict qualification in 30 seconds. A lead that doesn't get a response in 5 minutes is 80% less likely to convert. We install intelligent 24/7 booking bots across WhatsApp, Instagram, and your website to secure the deal immediately.</p>
+        <div class="arch-item-list">
+          <span>24/7 Intelligent Booking Bot</span>
+          <span>Automated Follow-Up Sequences</span>
+          <span>High-Ticket Lead Qualification</span>
+          <span>Multi-Channel Funnel Integration</span>
+        </div>
+        <div class="arch-outcome">Outcome: More conversions. 24/7.</div>
+      </div>
+
+      <div class="arch-item" data-index="2">
+        <h3>Expansion Engine</h3>
+        <p>Multiplies revenue per customer through attribution and affiliate loops. Turn your revenue engine into a compounding asset. End-to-end marketing attribution traces every naira back to its source, while automated sequences drive upsells and referrals.</p>
+        <div class="arch-item-list">
+          <span>End-to-End Marketing Attribution</span>
+          <span>Fireblood Affiliate Integration</span>
+          <span>White-Label Agency Resale</span>
+          <span>Ongoing Optimisation Retainer</span>
+        </div>
+        <div class="arch-outcome">Outcome: Higher lifetime value.</div>
+      </div>
+    </div>
+
+    <div class="arch-visual-col">
+      <div class="arch-sticky" id="archSticky">
+        <div class="v-card active" data-vindex="0">
+          <div class="v-icon" style="color: var(--g1); border-color: rgba(75, 155, 68, 0.3);">◎ LAYER 01</div>
+          <div class="v-title" style="color: var(--tx);">ATTRACT</div>
+          <div class="v-subtitle">Relentlessly.</div>
+        </div>
+        <div class="v-card" data-vindex="1">
+          <div class="v-icon" style="color: var(--cr); border-color: rgba(247, 241, 225, 0.3);">◎ LAYER 02</div>
+          <div class="v-title" style="color: var(--tx);">CONVERT</div>
+          <div class="v-subtitle">Immediately.</div>
+        </div>
+        <div class="v-card" data-vindex="2">
+          <div class="v-icon" style="color: var(--mu2); border-color: rgba(138, 144, 120, 0.3);">◎ LAYER 03</div>
+          <div class="v-title" style="color: var(--tx);">MULTIPLY</div>
+          <div class="v-subtitle">Every Stream.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECOND RIBBON (FEATURES HYPE) -->
+<div class="mq2" aria-hidden="true" style="border-top:none;">
+  <div class="mt2" style="animation-direction: reverse; animation-duration: 35s;">
+    <span class="mi2">Viral Reels Factory <span class="sep">✦</span></span>
+    <span class="mi2">Revenue Engine™ <span class="sep">✦</span></span>
+    <span class="mi2">AI Commercial Videos <span class="sep">✦</span></span>
+    <span class="mi2">WhatsApp Automation <span class="sep">✦</span></span>
+    <span class="mi2">VSL Generator <span class="sep">✦</span></span>
+    <span class="mi2">Content Retainer <span class="sep">✦</span></span>
+    <span class="mi2">White-Label Agency <span class="sep">✦</span></span>
+    <span class="mi2">Viral Reels Factory <span class="sep">✦</span></span>
+    <span class="mi2">Revenue Engine™ <span class="sep">✦</span></span>
+    <span class="mi2">AI Commercial Videos <span class="sep">✦</span></span>
+    <span class="mi2">WhatsApp Automation <span class="sep">✦</span></span>
+    <span class="mi2">VSL Generator <span class="sep">✦</span></span>
+    <span class="mi2">Content Retainer <span class="sep">✦</span></span>
+    <span class="mi2">White-Label Agency <span class="sep">✦</span></span>
+  </div>
+</div>
+
+<!-- 5. SERVICES (WITH RADAR EFFECT) -->
+<section id="services">
+  <div class="rv">
+    <div class="ew">Use Cases</div>
+    <h2>Where It <em>Works Best.</em></h2>
+  </div>
+
+  <!-- Radar Scanning Visual -->
+  <div class="radar-demo-wrap rv d1">
+    <div class="radar-row">
+      <div class="radar-icon-container ric-1" onclick="document.getElementById('svc-1').scrollIntoView({behavior:'smooth', block:'center'})">
+        <div class="ric-box">🏨</div><div class="ric-txt">Hotels</div>
+      </div>
+      <div class="radar-icon-container ric-3" onclick="document.getElementById('svc-2').scrollIntoView({behavior:'smooth', block:'center'})">
+        <div class="ric-box">🏥</div><div class="ric-txt">Clinics</div>
+      </div>
+      <div class="radar-icon-container ric-2" onclick="document.getElementById('svc-3').scrollIntoView({behavior:'smooth', block:'center'})">
+        <div class="ric-box">🏠</div><div class="ric-txt">Real Estate</div>
+      </div>
+    </div>
+    <div class="radar-row center">
+      <div class="radar-icon-container ric-4" onclick="document.getElementById('svc-4').scrollIntoView({behavior:'smooth', block:'center'})">
+        <div class="ric-box">🎓</div><div class="ric-txt">Education</div>
+      </div>
+      <div class="radar-icon-container ric-5" onclick="document.getElementById('svc-5').scrollIntoView({behavior:'smooth', block:'center'})">
+        <div class="ric-box">💼</div><div class="ric-txt">Service Biz</div>
+      </div>
+    </div>
+    <div class="radar-row center" style="margin-top: -20px; gap: 40px;">
+      <div class="radar-icon-container ric-6" onclick="document.getElementById('svc-6').scrollIntoView({behavior:'smooth', block:'center'})">
+        <div class="ric-box">🏢</div><div class="ric-txt">SMEs</div>
+      </div>
+      <div class="radar-icon-container ric-7" onclick="document.getElementById('svc-7').scrollIntoView({behavior:'smooth', block:'center'})">
+        <div class="ric-box">📱</div><div class="ric-txt">Creators</div>
+      </div>
+    </div>
+    
+    <div class="radar-origin">
+      <div class="radar-sweep"><div class="radar-sweep-line"></div></div>
+      <div class="radar-circle rc-1"></div>
+      <div class="radar-circle rc-2"></div>
+      <div class="radar-circle rc-3"></div>
+      <div class="radar-circle rc-4"></div>
+      <div class="radar-circle rc-5"></div>
+    </div>
+    <div class="radar-fade-bottom"></div>
+  </div>
+
+  <!-- The SKEWED Display Cards -->
+  <div class="svc-grid">
+    <div class="svc-card-skewed rv" id="svc-1" onclick="openScanModal()">
+      <div>
+          <div class="svc-sk-header">
+              <span class="svc-sk-icon">🏨</span>
+              <h3 class="svc-sk-title">Hotels</h3>
+          </div>
+          <div class="svc-sk-body">
+              <p><strong class="leak-red">Leak:</strong> Missed night bookings.</p>
+              <p><strong>Fix:</strong> Instant automated reservations.</p>
+          </div>
+      </div>
+      <div class="svc-sk-footer">Deploy Engine →</div>
+    </div>
+    
+    <div class="svc-card-skewed rv d1" id="svc-2" onclick="openScanModal()">
+      <div>
+          <div class="svc-sk-header">
+              <span class="svc-sk-icon">🏥</span>
+              <h3 class="svc-sk-title">Clinics</h3>
+          </div>
+          <div class="svc-sk-body">
+              <p><strong class="leak-red">Leak:</strong> Repetitive Q&A blocking staff.</p>
+              <p><strong>Fix:</strong> AI patient intake and scheduling.</p>
+          </div>
+      </div>
+      <div class="svc-sk-footer">Deploy Engine →</div>
+    </div>
+
+    <div class="svc-card-skewed rv d2" id="svc-3" onclick="openScanModal()">
+      <div>
+          <div class="svc-sk-header">
+              <span class="svc-sk-icon">🏠</span>
+              <h3 class="svc-sk-title">Real Estate</h3>
+          </div>
+          <div class="svc-sk-body">
+              <p><strong class="leak-red">Leak:</strong> High-value prospects ghosting.</p>
+              <p><strong>Fix:</strong> Instant viewing schedules.</p>
+          </div>
+      </div>
+      <div class="svc-sk-footer">Deploy Engine →</div>
+    </div>
+
+    <div class="svc-card-skewed rv" id="svc-4" onclick="openScanModal()">
+      <div>
+          <div class="svc-sk-header">
+              <span class="svc-sk-icon">🎓</span>
+              <h3 class="svc-sk-title">Education</h3>
+          </div>
+          <div class="svc-sk-body">
+              <p><strong class="leak-red">Leak:</strong> Empty seats from slow follow-up.</p>
+              <p><strong>Fix:</strong> Automated enrollment capture.</p>
+          </div>
+      </div>
+      <div class="svc-sk-footer">Deploy Engine →</div>
+    </div>
+
+    <div class="svc-card-skewed rv d1" id="svc-5" onclick="openScanModal()">
+      <div>
+          <div class="svc-sk-header">
+              <span class="svc-sk-icon">💼</span>
+              <h3 class="svc-sk-title">Service Businesses</h3>
+          </div>
+          <div class="svc-sk-body">
+              <p><strong class="leak-red">Leak:</strong> Manual lead management delays.</p>
+              <p><strong>Fix:</strong> Automated capture straight into CRM.</p>
+          </div>
+      </div>
+      <div class="svc-sk-footer">Deploy Engine →</div>
+    </div>
+
+    <div class="svc-card-skewed rv d2" id="svc-6" onclick="openScanModal()">
+      <div>
+          <div class="svc-sk-header">
+              <span class="svc-sk-icon">🏢</span>
+              <h3 class="svc-sk-title">SMEs</h3>
+          </div>
+          <div class="svc-sk-body">
+              <p><strong class="leak-red">Leak:</strong> Scattered operations and missed messages.</p>
+              <p><strong>Fix:</strong> Unified autonomous workflow.</p>
+          </div>
+      </div>
+      <div class="svc-sk-footer">Deploy Engine →</div>
+    </div>
+
+    <div class="svc-card-skewed rv" id="svc-7" onclick="openScanModal()">
+      <div>
+          <div class="svc-sk-header">
+              <span class="svc-sk-icon">📱</span>
+              <h3 class="svc-sk-title">SM Creators</h3>
+          </div>
+          <div class="svc-sk-body">
+              <p><strong class="leak-red">Leak:</strong> DMs unmonetized and overflowing.</p>
+              <p><strong>Fix:</strong> Instant DM-to-sale funnels.</p>
+          </div>
+      </div>
+      <div class="svc-sk-footer">Deploy Engine →</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PRICING (WITH GLOWING EFFECT BORDERS) -->
+<section id="pricing">
+  <canvas id="starfield"></canvas>
+  <div class="pricing-header-wrap rv">
+    <div class="ew" style="justify-content:center">Installation</div>
+    <h2 style="text-align:center">Choose Your <em>Entry.</em></h2>
+  </div>
+
+  <div class="pricing-toggle-wrap rv d1">
+    <div class="pricing-toggle">
+        <div class="pt-pill" id="ptPill"></div>
+        <button class="pt-btn active" id="btnMonthly" onclick="togglePricing(true)">Pay Upfront</button>
+        <button class="pt-btn" id="btnAnnual" onclick="togglePricing(false)">Retainer <span class="pt-save">(Monthly)</span></button>
+    </div>
+  </div>
+
+  <div class="og">
+    <!-- Glowing Pricing Card 1 -->
+    <div class="oc glow-effect rv d1">
+      <div class="glow-bg"></div>
+      <div class="glow-bg-static"></div>
+      <div class="oc-inner">
+          <div class="oph">Start Here</div>
+          <div class="on">Gateway</div>
+          <div class="obl">AI Commercial. Delivered in 48 hours. Ready to run on every platform.</div>
+          <div class="o-price" id="gatewayPrice">₦250,000<span>/setup</span></div>
+          <ul class="oli">
+            <li>17-second cinematic production</li>
+            <li>Character consistency maintained</li>
+          </ul>
+          <button onclick="openScanModal()" class="obtn mt-auto">Order Commercial</button>
+      </div>
+    </div>
+    
+    <!-- Glowing Pricing Card 2 (HOT) -->
+    <div class="oc glow-effect hot rv d2">
+      <div class="glow-bg"></div>
+      <div class="glow-bg-static"></div>
+      <div class="oc-inner">
+          <div class="oph">Phase 2 — Most Chosen</div>
+          <div class="on">Infrastructure</div>
+          <div class="obl">Core automation. Best for businesses losing enquiries.</div>
+          <div class="o-price">Custom<span>/build</span></div>
+          <ul class="oli">
+            <li>Intelligent lead capture</li>
+            <li>Automated follow-up</li>
+            <li>Booking systems</li>
+            <li>CRM pipelines</li>
+          </ul>
+          <button onclick="openScanModal()" class="obtn mt-auto">Install This Level</button>
+      </div>
+    </div>
+
+    <!-- Glowing Pricing Card 3 -->
+    <div class="oc glow-effect rv d3">
+      <div class="glow-bg"></div>
+      <div class="glow-bg-static"></div>
+      <div class="oc-inner">
+          <div class="oph">Full Stack</div>
+          <div class="on">Deployment</div>
+          <div class="obl">Complete revenue stack. Automation + AI content engine.</div>
+          <div class="o-price">Custom<span>/build</span></div>
+          <ul class="oli">
+            <li>Everything in Infrastructure</li>
+            <li>Autonomous demand engine</li>
+            <li>Rev-share available</li>
+            <li>White-label optional</li>
+          </ul>
+          <button onclick="openScanModal()" class="obtn mt-auto">Install This Level</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. MID CTA -->
+<section id="midcta">
+  <div class="rv">
+    <div class="midcta-content">
+      <span class="midcta-eyebrow">Ready to Transform?</span>
+      <h2 class="midcta-heading">Get Your Revenue Scan Today</h2>
+      <p class="midcta-desc">Discover exactly where your business is losing enquiries and what autonomous systems could do for you. It only takes 15 minutes.</p>
+      <form class="midcta-form" onsubmit="handleMidCtaSignup(event)">
+        <label for="email-midcta" class="sr-only">Email address for revenue scan</label>
+        <input id="email-midcta" type="email" class="lg-input" placeholder="your@email.com" aria-label="Email address" required>
+        <button type="submit" class="lg-btn">Schedule Scan →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FAQ (SEO & GEO Focus) -->
+<section id="faq">
+  <div class="rv">
+    <div class="ew">Clarity</div>
+    <h2>Common <em>Questions.</em></h2>
+  </div>
+  <div class="faq-wrap rv d1">
+    <div class="fqi">
+      <button class="fqq" onclick="toggleFaq(this)" aria-expanded="false">
+        Do you only work with businesses in Port Harcourt? <span class="fqp">+</span>
+      </button>
+      <div class="fqa">
+        Our headquarters is in Port Harcourt, but we deploy revenue infrastructure for businesses across Lagos, Abuja, Uyo, and the rest of Nigeria. Our cloud architecture allows us to serve clients globally across Africa and Europe with zero friction.
+      </div>
+    </div>
+    <div class="fqi">
+      <button class="fqq" onclick="toggleFaq(this)" aria-expanded="false">
+        What is the difference between an AI chatbot and Revenue Infrastructure? <span class="fqp">+</span>
+      </button>
+      <div class="fqa">
+        A generic chatbot just answers FAQs. Revenue Infrastructure is a complete closed loop: it uses a Demand Engine to create high-retention video content that attracts leads, and a Capture Engine that qualifies, books, and follows up with them autonomously 24/7.
+      </div>
+    </div>
+    <div class="fqi">
+      <button class="fqq" onclick="toggleFaq(this)" aria-expanded="false">
+        Will this system work during power or network outages in Nigeria? <span class="fqp">+</span>
+      </button>
+      <div class="fqa">
+        Yes. Your entire FONAB infrastructure operates on Google Cloud Platform (GCP). Even if your physical office loses power or internet connectivity, your automated booking funnels and AI lead capture systems continue running flawlessly.
+      </div>
+    </div>
+    <div class="fqi">
+      <button class="fqq" onclick="toggleFaq(this)" aria-expanded="false">
+        Do you build custom AI automation for specific industries like real estate or healthcare? <span class="fqp">+</span>
+      </button>
+      <div class="fqa">
+        Yes. We build entirely customized pipelines based on your bottleneck. For clinics, it's AI patient intake and appointment scheduling. For real estate, it's instant property viewing schedules. For hotels, it's after-hours automated bookings.
+      </div>
+    </div>
+    <div class="fqi">
+      <button class="fqq" onclick="toggleFaq(this)" aria-expanded="false">
+        We are a marketing agency outside Nigeria. Can we white-label your AI production? <span class="fqp">+</span>
+      </button>
+      <div class="fqa">
+        Absolutely. Inside our Full Deployment tier, we offer a dedicated White-Label Agency setup for partners across Africa, Europe, and beyond. We handle the heavy lifting (enterprise-grade video production and automation pipeline engineering), and you deliver the outcomes to your clients under your own brand.
+      </div>
+    </div>
+    <div class="fqi">
+      <button class="fqq" onclick="toggleFaq(this)" aria-expanded="false">
+        What payment methods do you accept for Nigerian businesses? <span class="fqp">+</span>
+      </button>
+      <div class="fqa">
+        We accept Paystack, Flutterwave, and direct bank transfers in NGN (Nigerian Naira). We also integrate WhatsApp Business API for instant communication with leads, and our infrastructure works seamlessly with Nigeria's payment ecosystem including mobile money integrations.
+      </div>
+    </div>
+    <div class="fqi">
+      <button class="fqq" onclick="toggleFaq(this)" aria-expanded="false">
+        How do you support businesses without reliable internet in Nigeria? <span class="fqp">+</span>
+      </button>
+      <div class="fqa">
+        Our system runs on Google Cloud Platform (100% uptime), not your local infrastructure. Even if your office loses internet, your revenue engine keeps running. We also support SMS and WhatsApp fallbacks for lead communication, ensuring no customer enquiries are missed.
+      </div>
+    </div>
+    <div class="fqi">
+      <button class="fqq" onclick="toggleFaq(this)" aria-expanded="false">
+        Can FONAB integrate with local Nigerian business tools? <span class="fqp">+</span>
+      </button>
+      <div class="fqa">
+        Yes. We integrate with Paystack, Flutterwave, WhatsApp Business, SMS gateways, and local CRM systems. We can also connect to specific Nigerian industry platforms like real estate, healthcare, and logistics management systems.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. TEAM SECTION -->
+<section id="team">
+  <div class="rv">
+    <div class="team-header">
+      <span class="team-label">Our Team</span>
+      <h2 class="team-title">Meet The Team Behind FONAB</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-image" style="background: linear-gradient(135deg, rgba(75,155,68,.2) 0%, rgba(75,155,68,.05) 100%); display: flex; align-items: center; justify-content: center; color: var(--mu2); font-size: 40px;">👤</div>
+        <div class="team-info">
+          <div class="team-name">Team Member 1</div>
+          <span class="team-role">Infrastructure Lead</span>
+          <p class="team-bio">Specializes in autonomous system architecture and deployment pipelines.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-image" style="background: linear-gradient(135deg, rgba(75,155,68,.2) 0%, rgba(75,155,68,.05) 100%); display: flex; align-items: center; justify-content: center; color: var(--mu2); font-size: 40px;">👤</div>
+        <div class="team-info">
+          <div class="team-name">Team Member 2</div>
+          <span class="team-role">AI Operations</span>
+          <p class="team-bio">Builds and optimizes machine learning models for lead capture and automation.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-image" style="background: linear-gradient(135deg, rgba(75,155,68,.2) 0%, rgba(75,155,68,.05) 100%); display: flex; align-items: center; justify-content: center; color: var(--mu2); font-size: 40px;">👤</div>
+        <div class="team-info">
+          <div class="team-name">Team Member 3</div>
+          <span class="team-role">Client Success</span>
+          <p class="team-bio">Ensures every client implementation delivers measurable revenue impact.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ABOUT (TEXT GRADIENT SCROLL & AVATAR HOVER CARD) -->
+<section id="about">
+  <div class="about-container">
+    <div class="ew" style="justify-content:center">The Operator</div>
+    <p id="about-text-reveal" class="text-reveal">
+      "B vitamins don't work in isolation. Neither does your business. In practice I watched too many businesses lose money because they couldn’t respond fast enough. I built FONAB because the problem was obvious and the fix is simpler than most think. If you’re reading this, you already know which bookings you’re losing. Let me show you the fix."
+    </p>
+    
+    <div class="op-card-wrap" id="aboutSig" tabindex="0">
+      <div class="op-avatar-base">
+        <span>D</span>
+      </div>
+      <div class="op-card-expanded">
+        <div class="op-exp-top">
+          <div class="op-avatar-sm">D</div>
+        </div>
+        <div class="op-exp-content">
+          <h3 class="op-name">Daniel George</h3>
+          <p class="op-username">@danngeorrgee</p>
+          <p class="op-desc">Pharmacist. Automation Architect. Founder, FONAB Infrastructure.</p>
+          <div style="display:flex; gap:8px; margin-top: 16px;">
+            <button class="bs" style="flex:1; padding:10px; font-size:10px; gap:4px;" onclick="window.open('mailto:fonabservices@gmail.com')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              Message
+            </button>
+            <button class="bp" style="flex:1; padding:10px; font-size:10px; gap:4px;" onclick="window.open('https://calendly.com/danngeorrgee/15min-fonab-audit', '_blank')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              Book Audit
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<!-- SHADCN STRUCTURED FOOTER -->
+<footer>
+  <div class="footer-wrap">
+    <div class="ftop">
+      <div class="f-brand">
+        <a href="#hero" class="f-brand-logo">
+          <div class="nmark" style="width:24px;height:24px;font-size:14px;">F</div>
+          <div class="nname" style="font-size:14px;">FONAB</div>
+        </a>
+        <p class="f-brand-desc">Autonomous Revenue Systems. Demand. Capture. Monetize.</p>
+        <div class="f-socials">
+          <a href="#" aria-label="Twitter">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+        </div>
+      </div>
+      
+      <div class="f-cols">
+        <div class="fcol">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#architecture"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg> Infrastructure</a></li>
+            <li><a href="#services"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 17 22 12"></polyline></svg> Use Cases</a></li>
+            <li><a href="#pricing"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg> Pricing</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> About Us</a></li>
+            <li><button onclick="openLegal('terms')"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Terms of Service</button></li>
+            <li><button onclick="openLegal('privacy')"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> Privacy Policy</button></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://calendly.com/danngeorrgee/15min-fonab-audit" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> Book Audit</a></li>
+            <li><a href="mailto:fonabservices@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Email Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>FONAB Services Ltd. © 2026</span>
+      <span>Pharmacist-Built in Nigeria</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     MODALS
+     ============================================================ -->
+
+<!-- ARCH DETAIL MODAL -->
+<div class="modal-wrap" id="archModalWrap">
+  <div class="cm-box">
+    <button class="cm-close" onclick="closeArchModal()">✕</button>
+    <div class="am-header">
+      <div class="am-title" id="amTitle"></div>
+    </div>
+    <div class="am-body">
+      <div class="am-deliverables"><h4>Key Deliverables</h4><div class="am-del-grid" id="amDelGrid"></div></div>
+      <div class="am-result">
+        <div><div class="am-result-label">Expected Outcome</div><div class="am-result-val" id="amResultVal"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVENUE SCAN MODAL -->
+<div id="scan-modal" class="modal-wrap" role="dialog" aria-modal="true">
+  <div class="cm-box">
+    <button class="cm-close" onclick="closeScanModal()">✕</button>
+    
+    <!-- Slide 1 -->
+    <div class="c-slide act" id="cs1">
+      <div class="c-tit">Where Is Your Revenue Leaking?</div>
+      <div class="c-sub">Question 1/4: After 6pm, how are enquiries handled?</div>
+      <button class="c-opt" onclick="answerScan(0, 2)">Instantly</button>
+      <button class="c-opt" onclick="answerScan(15, 2)">Staff replies manually</button>
+      <button class="c-opt" onclick="answerScan(25, 2)">Next day</button>
+      <button class="c-opt" onclick="answerScan(40, 2)">Most messages missed</button>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="c-slide" id="cs2">
+      <div class="c-tit">Where Is Your Revenue Leaking?</div>
+      <div class="c-sub">Question 2/4: How many enquiries do you get weekly?</div>
+      <button class="c-opt" onclick="answerScan(5, 3)">Under 10</button>
+      <button class="c-opt" onclick="answerScan(10, 3)">10 - 30</button>
+      <button class="c-opt" onclick="answerScan(15, 3)">30 - 70</button>
+      <button class="c-opt" onclick="answerScan(20, 3)">70+</button>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="c-slide" id="cs3">
+      <div class="c-tit">Where Is Your Revenue Leaking?</div>
+      <div class="c-sub">Question 3/4: Where do most enquiries arrive?</div>
+      <button class="c-opt" onclick="answerScan(10, 4)">WhatsApp</button>
+      <button class="c-opt" onclick="answerScan(10, 4)">Instagram</button>
+      <button class="c-opt" onclick="answerScan(5, 4)">Website</button>
+      <button class="c-opt" onclick="answerScan(15, 4)">Multiple Channels</button>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="c-slide" id="cs4">
+      <div class="c-tit">Where Is Your Revenue Leaking?</div>
+      <div class="c-sub">Question 4/4: What is your primary industry?</div>
+      <button class="c-opt" onclick="answerScan(0, 5)">Hotel</button>
+      <button class="c-opt" onclick="answerScan(0, 5)">Clinic</button>
+      <button class="c-opt" onclick="answerScan(0, 5)">Real Estate</button>
+      <button class="c-opt" onclick="answerScan(0, 5)">Education</button>
+      <button class="c-opt" onclick="answerScan(0, 5)">SMEs / Creators</button>
+    </div>
+    
+    <!-- Slide 5: Animated Score Ring -->
+    <div class="c-slide" id="cs5">
+      <div class="c-tit" style="text-align:center;">Infrastructure Score</div>
+      <div class="score-ring-wrap">
+        <svg class="score-circle" width="120" height="120">
+          <circle class="score-circle-bg" cx="60" cy="60" r="45"></circle>
+          <circle class="score-circle-progress" id="scoreRing" cx="60" cy="60" r="45"></circle>
+        </svg>
+        <div class="score-text">
+          <div class="score-num" id="scoreNum">0</div>
+        </div>
+      </div>
+      <div class="c-sub" id="scoreMsg" style="text-align:center;">Analyzing...</div>
+
+      <div id="emailCaptureForm" style="display:none; animation: fadeIn 0.5s ease;">
+        <form onsubmit="submitScan(event)">
+          <input type="email" id="ci-em" class="c-inp" placeholder="Your best email" required>
+          <button type="submit" class="bp" style="width:100%;">Send My Report</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGAL MODAL -->
+<div id="legal-modal" class="modal-wrap" role="dialog" aria-modal="true">
+  <div class="cm-box">
+    <button class="cm-close" onclick="closeLegal()">✕</button>
+    <div class="legal-content">
+      <h3 id="legal-title"></h3>
+      <div id="legal-body"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// N8N SHADCN WORKFLOW BLOCK (DRAG & DROP + SVGS)
+// ============================================================
+const wfConnections = [
+  { from: 'wn-1', to: 'wn-2' },
+  { from: 'wn-2', to: 'wn-3' },
+  { from: 'wn-3', to: 'wn-4' }
+];
+
+function drawWfConnections() {
+  const svg = document.getElementById('wf-svg');
+  if(!svg) return;
+  let pathHtml = '';
+  wfConnections.forEach(conn => {
+      const n1 = document.getElementById(conn.from);
+      const n2 = document.getElementById(conn.to);
+      if(n1 && n2) {
+          const startX = n1.offsetLeft + n1.offsetWidth;
+          const startY = n1.offsetTop + (n1.offsetHeight / 2);
+          const endX = n2.offsetLeft;
+          const endY = n2.offsetTop + (n2.offsetHeight / 2);
+
+          const cp1X = startX + (endX - startX) * 0.5;
+          const cp2X = endX - (endX - startX) * 0.5;
+
+          pathHtml += `<path d="M${startX},${startY} C${cp1X},${startY} ${cp2X},${endY} ${endX},${endY}"></path>`;
+      }
+  });
+  svg.innerHTML = pathHtml;
+}
+
+let activeWfNode = null;
+let startClientX, startClientY, startNodeLeft, startNodeTop;
+
+function handleWfDragStart(e, node) {
+  activeWfNode = node;
+  const isTouch = e.type.includes('touch');
+  startClientX = isTouch ? e.touches[0].clientX : e.clientX;
+  startClientY = isTouch ? e.touches[0].clientY : e.clientY;
+  
+  startNodeLeft = node.offsetLeft;
+  startNodeTop = node.offsetTop;
+  
+  node.classList.add('dragging');
+  if(!isTouch) e.preventDefault();
+}
+
+function handleWfDragMove(e) {
+  if(!activeWfNode) return;
+  const isTouch = e.type.includes('touch');
+  const clientX = isTouch ? e.touches[0].clientX : e.clientX;
+  const clientY = isTouch ? e.touches[0].clientY : e.clientY;
+  
+  const dx = clientX - startClientX;
+  const dy = clientY - startClientY;
+  
+  let newLeft = Math.max(0, startNodeLeft + dx);
+  let newTop = Math.max(0, startNodeTop + dy);
+  
+  activeWfNode.style.left = newLeft + 'px';
+  activeWfNode.style.top = newTop + 'px';
+  drawWfConnections();
+}
+
+function handleWfDragEnd() {
+  if(activeWfNode) {
+      activeWfNode.classList.remove('dragging');
+      activeWfNode = null;
+  }
+}
+
+document.querySelectorAll('.wf-node').forEach(node => {
+  node.addEventListener('mousedown', (e) => handleWfDragStart(e, node));
+  node.addEventListener('touchstart', (e) => handleWfDragStart(e, node), {passive: true});
+});
+
+document.addEventListener('mousemove', handleWfDragMove);
+document.addEventListener('touchmove', handleWfDragMove, {passive: true});
+document.addEventListener('mouseup', handleWfDragEnd);
+document.addEventListener('touchend', handleWfDragEnd);
+
+window.addEventListener('load', drawWfConnections);
+window.addEventListener('resize', drawWfConnections);
+
+
+// ============================================================
+// TOUCH DETECTION FOR CUSTOM CURSOR
+// ============================================================
+if (window.matchMedia("(pointer: fine)").matches) {
+    document.body.classList.add('has-mouse');
+    const cur = document.getElementById('cur');
+    const curR = document.getElementById('curR');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    
+    document.addEventListener('mousemove', e => {
+        mx = e.clientX;
+        my = e.clientY;
+        cur.style.left = mx + 'px';
+        cur.style.top = my + 'px';
+    });
+    
+    function loop() {
+        rx += (mx - rx) * 0.13;
+        ry += (my - ry) * 0.13;
+        curR.style.left = rx + 'px';
+        curR.style.top = ry + 'px';
+        requestAnimationFrame(loop);
+    }
+    loop();
+    
+    document.querySelectorAll('a, button, [role="button"], .c-opt, .mega-item, .svc-card-skewed, .op-card-wrap').forEach(el => {
+        el.addEventListener('mouseenter', () => cur.classList.add('big'));
+        el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+    });
+} else {
+    document.body.classList.remove('has-mouse');
+}
+
+// ============================================================
+// 3D WIREFRAME GLOBE (CANVAS)
+// ============================================================
+const globeCanvas = document.getElementById('globe-canvas');
+if(globeCanvas) {
+    const ctx = globeCanvas.getContext('2d');
+    let width, height;
+    let nodes = [];
+    const radius = 250;
+    const nodeCount = 400; 
+    let angleX = 0, angleY = 0;
+
+    function initGlobe() {
+        width = globeCanvas.width = globeCanvas.offsetWidth;
+        height = globeCanvas.height = globeCanvas.offsetHeight;
+        nodes = [];
+        const phi = Math.PI * (3 - Math.sqrt(5));
+        for (let i = 0; i < nodeCount; i++) {
+            let y = 1 - (i / (nodeCount - 1)) * 2;
+            let r = Math.sqrt(1 - y * y);
+            let theta = phi * i;
+            let x = Math.cos(theta) * r;
+            let z = Math.sin(theta) * r;
+            nodes.push({x, y, z});
+        }
+    }
+
+    function rotateZ3D(x, y, z, angle) { return { x: x * Math.cos(angle) - y * Math.sin(angle), y: x * Math.sin(angle) + y * Math.cos(angle), z }; }
+    function rotateX3D(x, y, z, angle) { return { x, y: y * Math.cos(angle) - z * Math.sin(angle), z: y * Math.sin(angle) + z * Math.cos(angle) }; }
+    function rotateY3D(x, y, z, angle) { return { x: x * Math.cos(angle) + z * Math.sin(angle), y, z: -x * Math.sin(angle) + z * Math.cos(angle) }; }
+
+    function renderGlobe() {
+        ctx.clearRect(0, 0, width, height);
+        angleX += 0.002;
+        angleY += 0.003;
+
+        const projectedNodes = nodes.map(node => {
+            let p = rotateX3D(node.x, node.y, node.z, angleX);
+            p = rotateY3D(p.x, p.y, p.z, angleY);
+            let z = p.z + 2; 
+            let xProj = (p.x / z) * radius + width / 2;
+            let yProj = (p.y / z) * radius + height / 2;
+            return { xProj, yProj, z };
+        });
+
+        projectedNodes.forEach(p => {
+            if(p.z > 2) return; 
+            let opacity = Math.max(0, (2 - p.z) / 2);
+            ctx.beginPath();
+            ctx.arc(p.xProj, p.yProj, 1.5, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(75, 155, 68, ${opacity * 0.8})`; 
+            ctx.fill();
+        });
+
+        requestAnimationFrame(renderGlobe);
+    }
+    window.addEventListener('resize', initGlobe);
+    initGlobe();
+    renderGlobe();
+}
+
+// ============================================================
+// GLOWING BORDER EFFECT (PRICING CARDS)
+// ============================================================
+const glowCards = document.querySelectorAll('.glow-effect');
+window.addEventListener('mousemove', (e) => {
+    glowCards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const cx = rect.width / 2;
+        const cy = rect.height / 2;
+        
+        let angle = Math.atan2(y - cy, x - cx) * 180 / Math.PI + 90;
+        card.style.setProperty('--start', angle);
+        
+        const proximity = 150;
+        const isActive = (e.clientX > rect.left - proximity && e.clientX < rect.right + proximity &&
+                          e.clientY > rect.top - proximity && e.clientY < rect.bottom + proximity);
+        card.style.setProperty('--active', isActive ? 1 : 0);
+    });
+});
+
+// ============================================================
+// FAQ ACCORDION
+// ============================================================
+function toggleFaq(btn){
+  const item = btn.closest('.fqi');
+  const wasOpen = item.classList.contains('op');
+  document.querySelectorAll('.fqi').forEach(i => {
+      i.classList.remove('op');
+      i.querySelector('.fqq').setAttribute('aria-expanded', 'false');
+  });
+  if (!wasOpen) {
+      item.classList.add('op');
+      btn.setAttribute('aria-expanded', 'true');
+  }
+}
+
+// ============================================================
+// SCROLL EVENTS
+// ============================================================
+const navEl=document.getElementById('nav'),btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{
+  navEl.classList.toggle('sc',scrollY>40);
+  if(btt) btt.classList.toggle('show',scrollY>500);
+});
+
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// ============================================================
+// MOBILE MENU
+// ============================================================
+function closeMobMenu(){
+  document.getElementById('nbr').classList.remove('active');
+  document.getElementById('mobMenu').classList.remove('active');
+  document.body.style.overflow='';
+}
+document.getElementById('nbr').addEventListener('click',function(){
+  this.classList.toggle('active');
+  const m=document.getElementById('mobMenu');
+  m.classList.toggle('active');
+  document.body.style.overflow=m.classList.contains('active')?'hidden':'';
+});
+
+// ============================================================
+// TYPEWRITER
+// ============================================================
+const twWords=['Hotels in PH','Clinics in Abuja','Agencies in Lagos'];
+let twI=0,twC=0,twD=false;
+const twEl=document.getElementById('typewriter');
+function typeWriter(){
+  if (!twEl) return;
+  const w=twWords[twI];
+  twEl.textContent=twD?w.substring(0,twC-1):w.substring(0,twC+1);
+  twD?twC--:twC++;
+  let spd=twD?40:80;
+  if(!twD&&twC===w.length){spd=2500;twD=true}
+  else if(twD&&twC===0){twD=false;twI=(twI+1)%twWords.length;spd=500}
+  setTimeout(typeWriter,spd);
+}
+setTimeout(typeWriter,1500);
+
+// ============================================================
+// ARCH MODAL DATA (FOR MEGA MENU)
+// ============================================================
+const archData={
+  demand:{
+    title:'Demand Engine',
+    deliverables:['High-retention short-form videos','Cinematic Commercials','Competitor Ad Intelligence','VSL Landing Pages'],
+    result:'Warmer enquiries. Zero production hours from you.'
+  },
+  capture:{
+    title:'Revenue Engine',
+    deliverables:['AI lead capture','Automated follow-up','Booking systems','CRM pipelines'],
+    result:'More conversions.'
+  },
+  expansion:{
+    title:'Revenue Expansion',
+    deliverables:['Upsells','Retention flows','Review amplification','Referral loops'],
+    result:'Higher lifetime value.'
+  }
+};
+
+function openArchModal(type){
+  const d=archData[type];
+  if(!d) return;
+  document.getElementById('amTitle').innerHTML=d.title;
+  document.getElementById('amDelGrid').innerHTML=d.deliverables.map(i=>`<div class="am-del-item">${i}</div>`).join('');
+  document.getElementById('amResultVal').textContent=d.result;
+  document.getElementById('archModalWrap').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeArchModal(){
+  document.getElementById('archModalWrap').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+document.getElementById('archModalWrap')?.addEventListener('click', function(e) {
+    if(e.target === this) closeArchModal();
+});
+
+// ============================================================
+// STICKY SCROLL REVEAL (ARCHITECTURE)
+// ============================================================
+const archItems = document.querySelectorAll('.arch-item');
+const archSticky = document.getElementById('archSticky');
+const vCards = document.querySelectorAll('.v-card');
+
+const gradients = [
+    "linear-gradient(to bottom right, #0D1009, #4B9B44)", 
+    "linear-gradient(to bottom right, #0D1009, #283020)", 
+    "linear-gradient(to bottom right, #111409, #2B7A0B)"  
+];
+
+if(archSticky) archSticky.style.background = gradients[0];
+
+const archObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const idx = parseInt(entry.target.getAttribute('data-index'));
+
+            archItems.forEach(el => el.classList.remove('active'));
+            entry.target.classList.add('active');
+
+            archSticky.style.background = gradients[idx];
+
+            vCards.forEach(card => {
+                if (parseInt(card.getAttribute('data-vindex')) === idx) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+        }
+    });
+}, {
+    rootMargin: "-40% 0px -40% 0px", 
+    threshold: 0
+});
+
+archItems.forEach(item => archObserver.observe(item));
+
+// ============================================================
+// INTERACTIVE PRICING (TOGGLE & STARFIELD)
+// ============================================================
+let isMonthly = true;
+function togglePricing(monthly) {
+    if(isMonthly === monthly) return;
+    isMonthly = monthly;
+    const pill = document.getElementById('ptPill');
+    const btnM = document.getElementById('btnMonthly');
+    const btnA = document.getElementById('btnAnnual');
+    const priceVal = document.getElementById('gatewayPrice');
+    
+    if(monthly) {
+        pill.style.transform = 'translateX(0)';
+        btnM.classList.add('active');
+        btnA.classList.remove('active');
+        priceVal.innerHTML = '₦250,000<span>/setup</span>';
+    } else {
+        pill.style.transform = `translateX(${btnM.offsetWidth}px)`;
+        btnM.classList.remove('active');
+        btnA.classList.add('active');
+        priceVal.innerHTML = '₦200,000<span>/month</span>';
+        
+        const rect = btnA.getBoundingClientRect();
+        const originX = (rect.left + rect.width / 2) / window.innerWidth;
+        const originY = (rect.top + rect.height / 2) / window.innerHeight;
+        
+        confetti({
+            particleCount: 80,
+            spread: 80,
+            origin: { x: originX, y: originY },
+            colors: ['#4B9B44', '#2B7A0B', '#F7F1E1'],
+            gravity: 1.2,
+            ticks: 300,
+            startVelocity: 30
+        });
+    }
+}
+
+const pcanvas = document.getElementById('starfield');
+if(pcanvas) {
+    const ctx = pcanvas.getContext('2d');
+    let width, height;
+    let stars = [];
+    let mouseX = null, mouseY = null;
+
+    function initStars() {
+        width = pcanvas.width = pcanvas.offsetWidth;
+        height = pcanvas.height = pcanvas.offsetHeight;
+        stars = [];
+        for(let i=0; i<150; i++) {
+            stars.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                baseX: Math.random() * width,
+                baseY: Math.random() * height,
+                size: Math.random() * 2 + 0.5
+            });
+        }
+    }
+
+    window.addEventListener('resize', initStars);
+    pcanvas.parentElement.addEventListener('mousemove', e => {
+        const rect = pcanvas.getBoundingClientRect();
+        mouseX = e.clientX - rect.left;
+        mouseY = e.clientY - rect.top;
+    });
+    pcanvas.parentElement.addEventListener('mouseleave', () => {
+        mouseX = null; mouseY = null;
+    });
+
+    function animateStars() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = 'rgba(247, 241, 225, 0.7)'; 
+        stars.forEach(star => {
+            if(mouseX !== null) {
+                let dx = mouseX - star.baseX;
+                let dy = mouseY - star.baseY;
+                let dist = Math.sqrt(dx*dx + dy*dy);
+                if(dist < 200) {
+                    let force = (200 - dist) / 200;
+                    star.x = star.baseX - dx * force * 0.5;
+                    star.y = star.baseY - dy * force * 0.5;
+                } else {
+                    star.x += (star.baseX - star.x) * 0.1;
+                    star.y += (star.baseY - star.y) * 0.1;
+                }
+            } else {
+                star.x += (star.baseX - star.x) * 0.1;
+                star.y += (star.baseY - star.y) * 0.1;
+            }
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.size, 0, Math.PI*2);
+            ctx.fill();
+        });
+        requestAnimationFrame(animateStars);
+    }
+    initStars();
+    animateStars();
+}
+
+// ============================================================
+// DEBOUNCE & THROTTLE UTILITIES (INP Optimization)
+// ============================================================
+function debounce(func, wait) {
+  let timeout;
+  return function executedFunction(...args) {
+    const later = () => {
+      clearTimeout(timeout);
+      func(...args);
+    };
+    clearTimeout(timeout);
+    timeout = setTimeout(later, wait);
+  };
+}
+
+function throttle(func, limit) {
+  let inThrottle;
+  return function(...args) {
+    if (!inThrottle) {
+      func.apply(this, args);
+      inThrottle = true;
+      setTimeout(() => inThrottle = false, limit);
+    }
+  };
+}
+
+// ============================================================
+// TEXT GRADIENT SCROLL (STORY & ABOUT)
+// ============================================================
+function setupTextReveal(elementId, signatureId = null) {
+    const textEl = document.getElementById(elementId);
+    if(!textEl) return;
+    
+    const childNodes = Array.from(textEl.childNodes);
+    textEl.innerHTML = '';
+    
+    childNodes.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+            const words = node.textContent.trim().split(/\s+/);
+            if(words[0] === "") return; 
+            words.forEach(word => {
+                const span = document.createElement('span');
+                span.className = 'reveal-word';
+                span.innerText = word + ' ';
+                textEl.appendChild(span);
+            });
+        } else if (node.nodeName === 'BR') {
+            textEl.appendChild(document.createElement('br'));
+        } else if (node.nodeName === 'EM' || node.nodeName === 'STRONG') {
+             const words = node.textContent.trim().split(/\s+/);
+             words.forEach(word => {
+                const span = document.createElement('span');
+                span.className = 'reveal-word';
+                const innerTag = document.createElement(node.nodeName);
+                innerTag.innerText = word + ' ';
+                if (node.style.color) innerTag.style.color = node.style.color;
+                span.appendChild(innerTag);
+                textEl.appendChild(span);
+            });
+        }
+    });
+    
+    const revealWords = textEl.querySelectorAll('.reveal-word');
+    const signature = signatureId ? document.getElementById(signatureId) : null;
+    
+    const handleScrollReveal = throttle(() => {
+        const rect = textEl.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        let progress = (windowHeight - rect.top) / (windowHeight * 0.7);
+        progress = Math.max(0, Math.min(1, progress));
+        
+        revealWords.forEach((word, index) => {
+            const wordStart = index / revealWords.length;
+            if(progress > wordStart) {
+                word.style.opacity = 1;
+            } else {
+                word.style.opacity = 0.15;
+            }
+        });
+
+        if (signature) {
+            if(progress > 0.95) {
+                signature.classList.add('in');
+            } else {
+                signature.classList.remove('in');
+            }
+        }
+    }, 16);
+    
+    window.addEventListener('scroll', handleScrollReveal);
+}
+
+setupTextReveal('story-text-reveal');
+setupTextReveal('about-text-reveal', 'aboutSig');
+
+// Trigger scroll initially to set base opacity
+window.dispatchEvent(new Event('scroll'));
+
+
+// ============================================================
+// DYNAMIC REVENUE SCAN MODAL
+// ============================================================
+let currentScanScore = 100;
+
+function openScanModal(){
+  const m=document.getElementById('scan-modal');
+  m.style.display='flex';
+  document.body.style.overflow='hidden';
+  currentScanScore = 100; 
+  document.getElementById('emailCaptureForm').style.display = 'none';
+  document.getElementById('scoreRing').style.strokeDashoffset = '282.74'; 
+  document.getElementById('scoreNum').innerText = '0';
+  document.getElementById('scoreMsg').innerText = 'Analyzing...';
+  nextScanSlide(1);
+}
+
+function closeScanModal(){
+  document.getElementById('scan-modal').style.display='none';
+  document.body.style.overflow='';
+}
+
+function answerScan(deduction, nextSlideNum) {
+  currentScanScore -= deduction;
+  
+  if (nextSlideNum === 5) {
+    nextScanSlide(5);
+    animateScoreRing();
+  } else {
+    nextScanSlide(nextSlideNum);
+  }
+}
+
+function nextScanSlide(n){
+  document.querySelectorAll('#scan-modal .c-slide').forEach(el=>el.classList.remove('act'));
+  document.getElementById('cs'+n).classList.add('act');
+}
+
+function animateScoreRing() {
+  if(currentScanScore < 32) currentScanScore = 32 + Math.floor(Math.random()*10);
+  if(currentScanScore > 94 && currentScanScore < 100) currentScanScore = 94;
+
+  const ring = document.getElementById('scoreRing');
+  const num = document.getElementById('scoreNum');
+  const msg = document.getElementById('scoreMsg');
+  
+  const circumference = 282.74; 
+  const offset = circumference - (currentScanScore / 100) * circumference;
+  
+  let currentVal = 0;
+  const duration = 1500; 
+  const interval = 20; 
+  const steps = duration / interval;
+  const increment = currentScanScore / steps;
+
+  let ringColor = "var(--g1)"; 
+  let messageText = "Solid infrastructure, but room for optimization.";
+  
+  if (currentScanScore < 50) {
+    ringColor = "#c0392b"; 
+    messageText = "Severely leaking revenue due to delayed response times.";
+  } else if (currentScanScore < 75) {
+    ringColor = "#f39c12"; 
+    messageText = "Manual bottlenecks are slowing down your conversions.";
+  }
+  
+  setTimeout(() => {
+    ring.style.stroke = ringColor;
+    ring.style.strokeDashoffset = offset;
+    
+    const counter = setInterval(() => {
+      currentVal += increment;
+      if (currentVal >= currentScanScore) {
+        clearInterval(counter);
+        num.innerText = currentScanScore;
+        msg.innerHTML = messageText;
+        document.getElementById('emailCaptureForm').style.display = 'block';
+      } else {
+        num.innerText = Math.floor(currentVal);
+      }
+    }, interval);
+  }, 300);
+}
+
+function submitScan(e){
+  e.preventDefault();
+  const email=document.getElementById('ci-em').value;
+  if(email){
+    document.getElementById('cs5').innerHTML=`<div class="c-tit" style="text-align:center;color:var(--g1)">Report Sent!</div><div class="c-sub" style="text-align:center;font-size:14px;margin-top:20px">Check your inbox (<strong>${email}</strong>) for your custom Revenue Infrastructure Report.</div><button class="bs" style="width:100%;justify-content:center;margin-top:30px" onclick="closeScanModal()">Close</button>`;
+  }
+}
+
+// Global escape key handler
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') {
+    if(typeof closeArchModal === 'function') closeArchModal();
+    if(typeof closeScanModal === 'function') closeScanModal();
+    if(typeof closeLegal === 'function') closeLegal();
+  }
+});
+
+// ============================================================
+// LEGAL
+// ============================================================
+const legalContent={
+  terms:{
+    title:"Terms and Conditions",
+    body:`<p>FONAB Services Ltd ("we", "us") provides AI-driven revenue infrastructure and automation pipelines to client businesses ("you"). Deployment timelines are estimated and depend on timely client approvals during the 14-day onboarding sprint.</p>
+    <h4>1. Billing and Revenue Share</h4><p>Setup fees are due upon contract signing. For the Full Infrastructure tier, the revenue share model applies to net new revenue generated explicitly by FONAB funnels, tracked via our attribution software.</p>
+    <h4>2. White-Label Agency Resale</h4><p>Agency partners utilising the white-label service retain full ownership of their end-client relationships. FONAB guarantees absolute invisibility in these transactions.</p>
+    <h4>3. Intellectual Property</h4><p>You retain full rights to the final video content and leads generated by our infrastructure. FONAB retains all proprietary rights to the underlying AI pipeline architecture, workflows, and bot scripts.</p>
+    <h4>4. Service Level Agreement (SLA) & Uptime</h4><p>Our cloud infrastructure is hosted on Google Cloud Platform (GCP). We target a 99.9% uptime for the Revenue Engine conversational bots. Routine maintenance will be communicated 48 hours in advance.</p>
+    <h4>5. Confidentiality</h4><p>Both parties agree to maintain the strict confidentiality of all proprietary business frameworks, lead data, and operational mechanics shared during the audit and deployment phases.</p>
+    <h4>6. Limitation of Liability</h4><p>FONAB Services Ltd shall not be liable for indirect, incidental, or consequential damages, including lost profits, arising out of the use of our infrastructure. Our maximum liability shall not exceed the setup fees paid by the client.</p>`
+  },
+  privacy:{
+    title:"Privacy Policy",
+    body:`<p>We collect essential business operational data required to train your AI models and set up your funnels.</p>
+    <h4>1. Client Lead Data (Data Processing)</h4><p>FONAB acts exclusively as a data processor for the leads generated by the Revenue Engine. Your customer data remains yours. We do not sell, rent, or independently market to your leads. Data is routed directly to your CRM or designated endpoint.</p>
+    <h4>2. Infrastructure Security</h4><p>Our automation pipelines operate on secure cloud environments (GCP) with strict access controls. Workflow data is encrypted in transit using industry-standard TLS encryption. API keys and sensitive credentials are encrypted at rest.</p>
+    <h4>3. Third-Party Sub-Processors</h4><p>To provide our infrastructure, we utilize trusted sub-processors including Google (GCP, Vertex AI, Gemini), OpenAI, and specific rendering engines. These processors are strictly vetted for enterprise-grade security compliance.</p>
+    <h4>4. Data Retention</h4><p>Operational data and AI chat logs are retained only as long as necessary to fulfill our service obligations and optimize your pipelines, or as required by law. Clients may request data deletion at any time.</p>
+    <h4>5. Policy Updates</h4><p>We update this policy as our technological stack evolves. Active clients will be notified 15 days prior to any material changes concerning data handling.</p>`
+  }
+};
+function openLegal(type){
+  document.getElementById('legal-title').innerText=legalContent[type].title;
+  document.getElementById('legal-body').innerHTML=legalContent[type].body;
+  document.getElementById('legal-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLegal(){
+  document.getElementById('legal-modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ============================================================
+// SCROLL REVEAL ANIMATIONS
+// ============================================================
+function setupScrollReveal() {
+  const reveals = document.querySelectorAll('.scroll-reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: '0px 0px -50px 0px'
+  });
+
+  reveals.forEach(el => observer.observe(el));
+}
+
+// Apply scroll reveal to new sections
+document.addEventListener('DOMContentLoaded', () => {
+  const scrollRevealElements = [
+    document.querySelector('#clients .clients-grid'),
+    document.querySelector('#leadgen .lg-container'),
+    document.querySelector('#team .team-grid'),
+    document.querySelector('#midcta .midcta-content')
+  ];
+  
+  scrollRevealElements.forEach(el => {
+    if (el) el.classList.add('scroll-reveal');
+  });
+  
+  setupScrollReveal();
+});
+
+// ============================================================
+// EMAIL FORM HANDLERS
+// ============================================================
+function handleEmailSignup(e) {
+  e.preventDefault();
+  const email = e.target.querySelector('input[type="email"]').value;
+  console.log('[v0] Lead Gen Form - Email captured:', email);
+  // TODO: Integrate with email service (Mailchimp, Substack, etc.)
+  // For now, just show confirmation
+  alert('Thank you! Check your email for access to the demo.');
+  e.target.reset();
+}
+
+function handleMidCtaSignup(e) {
+  e.preventDefault();
+  const email = e.target.querySelector('input[type="email"]').value;
+  console.log('[v0] Mid CTA Form - Email captured:', email);
+  // TODO: Integrate with calendar scheduling or email service
+  // For now, just show confirmation
+  alert('Thanks! We\'ll send you details to schedule your revenue scan.');
+  e.target.reset();
+}
+</script>
+</body>
+</html>
